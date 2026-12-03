@@ -1,13 +1,11 @@
 
 # Projeto-Final-Desenvolvimento-de-Interface
 
-## 1. Escolha do tema do site (venda de artigos de roupa Underground/Streetwear).
-Atrás de material para o tema, como imagens e inspirações.
-## 2. Escolha da paleta de cores, optando por cores que enfatizassem o sentimento ''rebelde'' e ''vivacidade'' da estética escolhida (underground, streetwear).
-Pesquisada a paleta era preciso fazer a psicologia das cores e associar a estética do site ao sentimento que gostaria de passar.
-## 3. Confecção do modelo do site (formato, elementos, ferramentas e utilidades). 
-Com o auxílio da I.A., criei o esqueleto do site, uma página simples sem redirecionamentos e sem imagens.
-## 4. Confecção do código em HTML completo do site.
-Com o auxílio da I.A. fui complicando o código, adicionando novas utilidades, imagens e transformando lentamente meu projeto em um verdadeiro modelo de site.
-## 5. Correção do código e adição de elementos essenciais.
-Checagem geral do código à procura de falhas e linhas desnecessárias.
+## Um site para vendas e revendas de artigos de roupa estilo da moda “Underground” e “Streetwear”.
+
+## Dentro do site, o usuário poderá criar uma conta para poder realizar compras ou criar um post para venda, além acessar uma área de posts rápidos, para poder “scrollar” pelas postagens mais recentes em busca de uma roupa que o agrade.
+
+## Nosso diferencial é conectar a cultura Underground e Streetwear a pessoas que buscam autenticidade, exclusividade e liberdade de expressão. Trabalhamos com a compra e revenda de peças que vão além da moda, valorizando estilos alternativos, tendências urbanas e a identidade de cada indivíduo. Mais do que vender roupas, queremos fortalecer a cultura, incentivar a autenticidade e conectar pessoas através do estilo.
+
+## "VISTA SUA ESSÊNCIA. QUEBRE PADRÕES. DOMINE AS RUAS.".
+Bem-vindo à SUBSOLO.
