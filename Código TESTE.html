@@ -1,0 +1,3159 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUBSOLO // 011 — Compra &amp; Revenda Underground e Streetwear</title>
+
+  <!-- Google Fonts: Inter (base), Syne (display brutalista) e Space Mono (detalhes técnicos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
+          },
+          colors: {
+            /* Paleta dark brutalista + cores inspiradas na paleta anexada */
+            obsidian: '#09090D',
+            graphite: '#12131A',
+            surface: '#1A1C26',
+            subnavy: '#2B2D42',
+            steel: '#8D99AE',
+            ice: '#EDF2F4',
+            crimson: '#EF233C',
+            crimsonDark: '#D90429',
+            acid: '#B6FF00',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Configurações de rolagem, snap vertical para Posts Rápidos e acabamento brutalista */
+    html {
+      scroll-behavior: smooth;
+      background-color: #09090D;
+      color: #EDF2F4;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(239, 35, 60, 0.08), transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(43, 45, 66, 0.25), transparent 40%);
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2B2D42;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EF233C;
+    }
+
+    /* Container com scroll-snap para a área de Posts Rápidos */
+    .feed-snap-container {
+      scroll-snap-type: y mandatory;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .feed-snap-item {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    /* Animação do letreiro urbano (marquee) */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Transição suave para views */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: fadeIn 0.24s ease-out forwards;
+    }
+
+    /* Checkbox estilizado brutalista */
+    .custom-checkbox {
+      accent-color: #EF233C;
+      width: 1.2rem;
+      height: 1.2rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-ice font-sans antialiased min-h-screen flex flex-col selection:bg-crimson selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. CABEÇALHO FIXO (HEADER)                                            -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-obsidian/95 backdrop-blur-md border-b border-subnavy/80">
+    <!-- Faixa superior fina com a paleta de cores streetwear -->
+    <div class="h-1 w-full flex">
+      <div class="flex-1 bg-subnavy"></div>
+      <div class="flex-1 bg-steel"></div>
+      <div class="flex-1 bg-ice"></div>
+      <div class="flex-1 bg-crimson"></div>
+      <div class="flex-1 bg-crimsonDark"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Esquerda: Botão de Menu (Drawer) + Logotipo clicável para Home -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button
+          id="btn-open-menu"
+          type="button"
+          aria-label="Abrir menu de navegação"
+          class="p-2.5 rounded-md bg-graphite border border-subnavy hover:border-crimson hover:text-crimson transition-colors focus:outline-none focus:ring-2 focus:ring-crimson"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" d="M4 6h16M4 12h16M4 18h11" />
+          </svg>
+        </button>
+
+        <!-- Logotipo com link direto para a Página Inicial -->
+        <a
+          href="#home"
+          id="logo-home-link"
+          class="group flex items-center gap-2.5 focus:outline-none rounded-md px-1 py-1"
+          title="Voltar para a Página Inicial"
+        >
+          <div class="w-8 h-8 rounded-md bg-crimson flex items-center justify-center font-mono font-bold text-white text-sm tracking-tighter shadow-[2px_2px_0px_#EDF2F4] group-hover:translate-x-[1px] group-hover:translate-y-[1px] group-hover:shadow-none transition-all">
+            SB
+          </div>
+          <div class="leading-none">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-wider text-ice group-hover:text-crimson transition-colors block">
+              SUBSOLO
+            </span>
+            <span class="font-mono text-[10px] tracking-[0.2em] text-steel uppercase hidden sm:block">
+              STREETWEAR // 011
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Centro: Atalhos rápidos no Desktop -->
+      <nav class="hidden md:flex items-center gap-1 bg-graphite/80 border border-subnavy/70 rounded-lg p-1" aria-label="Navegação principal">
+        <button data-nav="home" class="nav-pill px-3.5 py-1.5 rounded-md font-mono text-xs uppercase tracking-wider transition-colors">
+          Recomendados
+        </button>
+        <button data-nav="feed" class="nav-pill px-3.5 py-1.5 rounded-md font-mono text-xs uppercase tracking-wider transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-acid animate-pulse"></span>
+          Posts Rápidos
+        </button>
+        <button data-nav="sell" class="nav-pill px-3.5 py-1.5 rounded-md font-mono text-xs uppercase tracking-wider transition-colors">
+          + Vender Peça
+        </button>
+      </nav>
+
+      <!-- Direita: Indicador/Botão de Conta + Botão de Carrinho com contador -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Botão Conta do Usuário -->
+        <button
+          id="btn-header-account"
+          type="button"
+          class="flex items-center gap-2 px-3 py-2 rounded-md bg-graphite border border-subnavy hover:border-ice text-xs sm:text-sm font-mono transition-colors"
+        >
+          <span id="header-user-avatar" class="w-6 h-6 rounded-md bg-subnavy text-ice flex items-center justify-center text-xs font-bold">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </span>
+          <span id="header-user-label" class="hidden sm:inline max-w-[110px] truncate uppercase">Entrar</span>
+        </button>
+
+        <!-- Botão Carrinho -->
+        <button
+          id="btn-open-cart"
+          type="button"
+          aria-label="Abrir carrinho de compras"
+          class="relative flex items-center gap-2 px-3 py-2 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs sm:text-sm font-bold transition-colors shadow-[2px_2px_0px_#EDF2F4] active:translate-y-0.5"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline uppercase">Carrinho</span>
+          <span
+            id="cart-badge-count"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-md bg-obsidian text-acid font-mono text-xs font-bold border border-acid/40"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- ABA / DRAWER DE MENU LATERAL (ACESSO A TODAS AS FUNCIONALIDADES)      -->
+  <!-- ===================================================================== -->
+  <div id="menu-drawer-wrapper" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="menu-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+    <aside class="relative w-80 max-w-[85vw] h-full bg-graphite border-r-2 border-subnavy flex flex-col justify-between shadow-2xl">
+      <div>
+        <!-- Topo do Menu -->
+        <div class="p-5 border-b border-subnavy flex items-center justify-between">
+          <div>
+            <p class="font-display font-extrabold text-xl tracking-wider text-ice">MENU // 011</p>
+            <p class="font-mono text-[11px] text-steel uppercase">Navegação &amp; Drops</p>
+          </div>
+          <button
+            id="btn-close-menu"
+            type="button"
+            aria-label="Fechar menu"
+            class="p-2 rounded-md bg-obsidian border border-subnavy hover:border-crimson hover:text-crimson transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Cartão de Status da Conta no Menu -->
+        <div id="drawer-user-card" class="m-4 p-3.5 rounded-lg bg-obsidian border border-subnavy/80">
+          <!-- Renderizado dinamicamente via JS -->
+        </div>
+
+        <!-- Links Principais -->
+        <nav class="px-4 space-y-1.5 font-mono text-sm">
+          <button data-drawer-nav="home" class="w-full flex items-center justify-between px-3.5 py-3 rounded-md bg-surface/50 hover:bg-crimson hover:text-white border border-subnavy/60 transition-colors text-left">
+            <span>01. INÍCIO / RECOMENDADOS</span>
+            <span>&rarr;</span>
+          </button>
+          <button data-drawer-nav="feed" class="w-full flex items-center justify-between px-3.5 py-3 rounded-md bg-surface/50 hover:bg-crimson hover:text-white border border-subnavy/60 transition-colors text-left">
+            <span class="flex items-center gap-2">
+              02. POSTS RÁPIDOS
+              <span class="px-1.5 py-0.5 text-[10px] rounded bg-acid text-obsidian font-bold">FEED</span>
+            </span>
+            <span>&rarr;</span>
+          </button>
+          <button data-drawer-nav="sell" class="w-full flex items-center justify-between px-3.5 py-3 rounded-md bg-surface/50 hover:bg-crimson hover:text-white border border-subnavy/60 transition-colors text-left">
+            <span>03. CRIAR POST DE VENDA</span>
+            <span>+</span>
+          </button>
+          <button data-drawer-nav="account" class="w-full flex items-center justify-between px-3.5 py-3 rounded-md bg-surface/50 hover:bg-crimson hover:text-white border border-subnavy/60 transition-colors text-left">
+            <span>04. MINHA CONTA</span>
+            <span>&rarr;</span>
+          </button>
+          <button id="drawer-open-cart" class="w-full flex items-center justify-between px-3.5 py-3 rounded-md bg-surface/50 hover:bg-crimson hover:text-white border border-subnavy/60 transition-colors text-left">
+            <span>05. MEU CARRINHO</span>
+            <span id="drawer-cart-count" class="px-2 py-0.5 rounded bg-crimson text-white text-xs font-bold">0</span>
+          </button>
+        </nav>
+
+        <!-- Filtros rápidos de estilo -->
+        <div class="px-4 mt-6">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-steel mb-2.5">Explorar por Estilo</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-quick-style="Underground" class="px-3 py-2 rounded-md border border-acid/40 bg-acid/10 text-acid hover:bg-acid hover:text-obsidian font-mono text-xs font-bold transition-colors">
+              UNDERGROUND
+            </button>
+            <button data-quick-style="Streetwear" class="px-3 py-2 rounded-md border border-crimson/50 bg-crimson/10 text-crimson hover:bg-crimson hover:text-white font-mono text-xs font-bold transition-colors">
+              STREETWEAR
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé do Drawer -->
+      <div class="p-4 border-t border-subnavy text-center font-mono text-[11px] text-steel">
+        SUBSOLO ARCHIVE // CURADORIA URBANA BR
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTEÚDO PRINCIPAL (SPA VIEWS SEM RECARREGAR A PÁGINA)                -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full">
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 1: TELA PRINCIPAL (HOME + RECOMENDADOS ALEATÓRIOS + BLOCOS)    -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-home" class="view-enter">
+      <!-- Faixa Marquee Brutalista -->
+      <div class="w-full bg-crimsonDark text-white border-b border-subnavy overflow-hidden py-2">
+        <div class="animate-marquee font-mono text-xs font-bold tracking-widest uppercase">
+          <span class="mx-6">/// DROP ATUAL UNDERGROUND &amp; STREETWEAR</span>
+          <span class="mx-6">/// COMPRE E REVENDA PEÇAS RARAS</span>
+          <span class="mx-6">/// FRETE GRÁTIS ACIMA DE R$ 350,00</span>
+          <span class="mx-6">/// PIX COM 5% OFF NA HORA</span>
+          <span class="mx-6">/// AUTENTICIDADE URBANA VERIFICADA</span>
+          <span class="mx-6">/// DROP ATUAL UNDERGROUND &amp; STREETWEAR</span>
+          <span class="mx-6">/// COMPRE E REVENDA PEÇAS RARAS</span>
+          <span class="mx-6">/// FRETE GRÁTIS ACIMA DE R$ 350,00</span>
+          <span class="mx-6">/// PIX COM 5% OFF NA HORA</span>
+        </div>
+      </div>
+
+      <!-- Hero Compacto Brutalista -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+        <div class="relative rounded-xl bg-graphite border-2 border-subnavy p-6 sm:p-10 overflow-hidden">
+          <!-- Decoração geométrica de fundo -->
+          <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-crimson/15 blur-3xl pointer-events-none"></div>
+          <div class="absolute right-6 bottom-6 hidden lg:flex flex-col items-end font-mono text-[11px] text-steel/60 select-none">
+            <span>LAT -23.5505 // LON -46.6333</span>
+            <span>ARCHIVE_MARKET_V2.6</span>
+          </div>
+
+          <div class="relative z-10 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-obsidian border border-acid/40 text-acid font-mono text-xs uppercase tracking-wider mb-4">
+              <span class="w-2 h-2 rounded-full bg-acid"></span>
+              Marketplace Underground &amp; Streetwear
+            </div>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-ice uppercase">
+              PEÇAS RARAS DO <span class="text-crimson">SUBSOLO</span> DIRETO PRO SEU FIT.
+            </h1>
+            <p class="mt-4 text-steel text-sm sm:text-base max-w-2xl leading-relaxed">
+              Compre e revenda camisetas acid wash, thermals góticas, denims distressed e drops limitados.
+              Explore as recomendações aleatórias abaixo ou deslize pelo feed de posts rápidos.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                data-nav="feed"
+                class="px-5 py-3 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[3px_3px_0px_#EDF2F4] active:translate-y-0.5 transition-all"
+              >
+                Explorar Posts Rápidos &darr;
+              </button>
+              <button
+                data-nav="sell"
+                class="px-5 py-3 rounded-md bg-obsidian hover:bg-surface text-ice border border-ice/40 hover:border-acid hover:text-acid font-mono text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
+              >
+                + Anunciar Minha Roupa
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Controles: Embaralhar, Busca e Filtros -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-subnavy">
+          <div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight flex items-center gap-2.5">
+              <span>Recomendados</span>
+              <span class="font-mono text-xs px-2 py-1 rounded-md bg-surface border border-subnavy text-steel font-normal">
+                ORDEM ALEATÓRIA
+              </span>
+            </h2>
+            <p class="font-mono text-xs text-steel mt-1">
+              Clique em qualquer bloco quadrado para ver detalhes completos da peça.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Busca -->
+            <div class="relative flex-1 sm:flex-none min-w-[200px]">
+              <input
+                id="home-search-input"
+                type="text"
+                placeholder="Buscar peça, vendedor..."
+                class="w-full pl-9 pr-3 py-2.5 rounded-md bg-graphite border border-subnavy focus:border-crimson focus:outline-none text-sm text-ice placeholder-steel font-mono"
+              />
+              <svg class="w-4 h-4 text-steel absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+
+            <!-- Filtros de Estilo -->
+            <div class="flex items-center bg-graphite border border-subnavy rounded-md p-1 font-mono text-xs">
+              <button data-filter-style="Todos" class="filter-style-btn px-3 py-1.5 rounded-md transition-colors">Todos</button>
+              <button data-filter-style="Underground" class="filter-style-btn px-3 py-1.5 rounded-md transition-colors">Underground</button>
+              <button data-filter-style="Streetwear" class="filter-style-btn px-3 py-1.5 rounded-md transition-colors">Streetwear</button>
+            </div>
+
+            <!-- Botão Embaralhar Recomendações -->
+            <button
+              id="btn-shuffle-home"
+              type="button"
+              class="flex items-center gap-2 px-3.5 py-2.5 rounded-md bg-surface hover:bg-subnavy border border-subnavy hover:border-acid text-acid font-mono text-xs font-bold uppercase transition-colors"
+              title="Atualizar e embaralhar produtos recomendados"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Embaralhar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. GRADE DE BLOCOS QUADRADOS DE PRODUTOS -->
+        <div id="home-products-grid" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 pb-14">
+          <!-- Blocos quadrados renderizados dinamicamente via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 2: PÁGINA COMPLETA DO PRODUTO                                  -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-product" class="hidden view-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
+      <div class="mb-6 flex items-center justify-between gap-3">
+        <button
+          id="btn-product-back"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-graphite border border-subnavy hover:border-crimson text-ice font-mono text-xs uppercase transition-colors"
+        >
+          &larr; Voltar
+        </button>
+        <span id="product-breadcrumb" class="font-mono text-xs text-steel uppercase truncate"></span>
+      </div>
+
+      <div id="product-detail-container" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Conteúdo do produto renderizado dinamicamente -->
+      </div>
+
+      <!-- Mais peças recomendadas abaixo -->
+      <div class="mt-14 pt-8 border-t border-subnavy">
+        <h3 class="font-display font-extrabold text-xl sm:text-2xl uppercase mb-5">Outras Peças no Radar</h3>
+        <div id="product-related-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 3: ÁREA DE POSTS RÁPIDOS (FEED VERTICAL SCROLL-SNAP)           -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-feed" class="hidden view-enter max-w-5xl mx-auto px-4 sm:px-6 py-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-subnavy">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-acid animate-pulse"></span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase">Posts Rápidos</h2>
+          </div>
+          <p class="font-mono text-xs text-steel mt-0.5">
+            Role para baixo para explorar as postagens mais recentes (mais novas no topo).
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-feed-prev"
+            type="button"
+            aria-label="Post anterior"
+            class="px-3 py-2 rounded-md bg-graphite border border-subnavy hover:border-ice font-mono text-xs transition-colors"
+          >
+            &uarr; Anterior
+          </button>
+          <button
+            id="btn-feed-next"
+            type="button"
+            aria-label="Próximo post"
+            class="px-3 py-2 rounded-md bg-graphite border border-subnavy hover:border-crimson font-mono text-xs transition-colors"
+          >
+            Próximo &darr;
+          </button>
+          <button
+            data-nav="sell"
+            class="px-3.5 py-2 rounded-md bg-acid text-obsidian font-mono text-xs font-bold uppercase hover:brightness-90 transition-all"
+          >
+            + Postar
+          </button>
+        </div>
+      </div>
+
+      <!-- Feed Vertical Scroll-Snap -->
+      <div
+        id="quick-feed-list"
+        class="feed-snap-container h-[78vh] min-h-[540px] max-h-[820px] rounded-xl border-2 border-subnavy bg-obsidian/70"
+      >
+        <!-- Posts rápidos renderizados dinamicamente do mais recente para o mais antigo -->
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 4: VENDER / CRIAR POST DE VENDA                                -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-sell" class="hidden view-enter max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
+      <div class="mb-6 pb-4 border-b border-subnavy flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-xs text-acid uppercase tracking-widest">// ÁREA DO VENDEDOR</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase mt-1">Criar Post de Venda</h2>
+          <p class="text-steel text-sm mt-1">
+            Sua peça entra imediatamente no topo dos <strong>Posts Rápidos</strong> e nos blocos da Tela Principal.
+          </p>
+        </div>
+        <div id="sell-auth-status" class="font-mono text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Formulário de Criação -->
+        <form id="sell-form" class="lg:col-span-7 space-y-5 bg-graphite border-2 border-subnavy rounded-xl p-5 sm:p-7">
+          <div>
+            <label for="sell-title" class="block font-mono text-xs uppercase text-steel mb-1.5">Título da Peça *</label>
+            <input
+              id="sell-title"
+              type="text"
+              required
+              maxlength="70"
+              placeholder="Ex: Hoodie Oversized Heavyweight Distressed"
+              class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-ice text-sm"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="sell-price" class="block font-mono text-xs uppercase text-steel mb-1.5">Preço (R$) *</label>
+              <input
+                id="sell-price"
+                type="number"
+                step="0.01"
+                min="10"
+                required
+                placeholder="219.90"
+                class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-ice font-mono text-sm"
+              />
+            </div>
+
+            <div>
+              <label for="sell-size" class="block font-mono text-xs uppercase text-steel mb-1.5">Tamanho Principal *</label>
+              <select
+                id="sell-size"
+                required
+                class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-ice font-mono text-sm"
+              >
+                <option value="P">P</option>
+                <option value="M">M</option>
+                <option value="G" selected>G</option>
+                <option value="GG">GG</option>
+                <option value="XG">XG</option>
+                <option value="38">38</option>
+                <option value="40">40</option>
+                <option value="42">42</option>
+                <option value="44">44</option>
+                <option value="Único">Único</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="sell-style" class="block font-mono text-xs uppercase text-steel mb-1.5">Estilo *</label>
+              <select
+                id="sell-style"
+                required
+                class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-ice font-mono text-sm"
+              >
+                <option value="Underground">Underground</option>
+                <option value="Streetwear">Streetwear</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sell-category" class="block font-mono text-xs uppercase text-steel mb-1.5">Categoria *</label>
+              <select
+                id="sell-category"
+                required
+                class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-ice font-mono text-sm"
+              >
+                <option value="Camisetas">Camisetas</option>
+                <option value="Manga Longa">Manga Longa</option>
+                <option value="Calças">Calças</option>
+                <option value="Jaquetas">Jaquetas</option>
+                <option value="Moletons">Moletons</option>
+                <option value="Acessórios">Acessórios</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sell-condition" class="block font-mono text-xs uppercase text-steel mb-1.5">Condição *</label>
+              <select
+                id="sell-condition"
+                required
+                class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-ice font-mono text-sm"
+              >
+                <option value="Novo">Novo</option>
+                <option value="Seminovo">Seminovo</option>
+                <option value="Vintage">Vintage</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="sell-description" class="block font-mono text-xs uppercase text-steel mb-1.5">Descrição da Peça *</label>
+            <textarea
+              id="sell-description"
+              rows="3"
+              required
+              placeholder="Detalhes de tecido, medidas aproximadas, estampa, lavagem ou estado de conservação..."
+              class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-ice text-sm"
+            ></textarea>
+          </div>
+
+          <!-- Upload de Foto ou Escolha dos Modelos Anexados -->
+          <div class="p-4 rounded-lg bg-obsidian border border-subnavy space-y-3">
+            <label class="block font-mono text-xs uppercase text-ice font-bold">Foto da Peça</label>
+            <div>
+              <label
+                for="sell-image-file"
+                class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-md border-2 border-dashed border-subnavy hover:border-acid text-steel hover:text-acid cursor-pointer font-mono text-xs transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                <span id="sell-upload-label">Enviar foto do dispositivo (JPG, PNG, WEBP)</span>
+              </label>
+              <input id="sell-image-file" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <div>
+              <p class="font-mono text-[11px] text-steel uppercase mb-2">Ou escolha um dos modelos anexados:</p>
+              <div id="sell-template-picker" class="grid grid-cols-5 gap-2">
+                <!-- Miniaturas das 5 imagens anexadas renderizadas via JS -->
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-sm font-bold uppercase tracking-wider shadow-[3px_3px_0px_#EDF2F4] active:translate-y-0.5 transition-all"
+          >
+            Publicar Peça no Subsolo
+          </button>
+        </form>
+
+        <!-- Pré-visualização em Tempo Real do Bloco Quadrado -->
+        <div class="lg:col-span-5">
+          <div class="sticky top-24">
+            <p class="font-mono text-xs uppercase text-steel mb-3">// PRÉ-VISUALIZAÇÃO DO BLOCO</p>
+            <div class="rounded-xl bg-graphite border-2 border-subnavy overflow-hidden max-w-sm mx-auto lg:mx-0">
+              <div class="aspect-square bg-obsidian relative overflow-hidden">
+                <img
+                  id="sell-preview-img"
+                  src="3035fbf955639335469179fbab353d69.jpg"
+                  alt="Pré-visualização da peça"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute top-3 left-3 flex gap-1.5">
+                  <span id="sell-preview-style" class="px-2.5 py-1 rounded-md bg-acid text-obsidian font-mono text-[11px] font-bold uppercase">
+                    Underground
+                  </span>
+                  <span id="sell-preview-condition" class="px-2 py-1 rounded-md bg-obsidian/85 text-ice border border-subnavy font-mono text-[11px] uppercase">
+                    Novo
+                  </span>
+                </div>
+                <span id="sell-preview-size" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-obsidian/90 border border-ice/30 font-mono text-xs font-bold">
+                  TAM G
+                </span>
+              </div>
+              <div class="p-4">
+                <p id="sell-preview-title" class="font-bold text-base text-ice truncate">Título da sua peça</p>
+                <div class="mt-2 flex items-center justify-between">
+                  <span id="sell-preview-price" class="font-mono font-bold text-lg text-crimson">R$ 0,00</span>
+                  <span id="sell-preview-seller" class="font-mono text-xs text-steel">@voce</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------------- -->
+    <!-- VIEW 5: MINHA CONTA (PERFIL, MEUS ANÚNCIOS, CURTIDOS, PEDIDOS)      -->
+    <!-- ------------------------------------------------------------------- -->
+    <section id="view-account" class="hidden view-enter max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
+      <div id="account-content">
+        <!-- Renderizado dinamicamente conforme estado de login -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 7. RODAPÉ COMPLETO (CONTATO, REDES SOCIAIS E DOCUMENTOS LEGAIS)       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-graphite border-t-2 border-subnavy mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Coluna 1: Marca e Manifesto -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-md bg-crimson flex items-center justify-center font-mono font-bold text-white text-sm">
+              SB
+            </div>
+            <span class="font-display font-extrabold text-xl tracking-wider text-ice">SUBSOLO // 011</span>
+          </div>
+          <p class="text-sm text-steel leading-relaxed">
+            Plataforma brasileira de compra e revenda dedicada à moda Underground, Cyber-Grunge e Streetwear autêntico.
+          </p>
+          <!-- Barra decorativa com as 5 cores da paleta -->
+          <div class="flex h-2 w-40 rounded-md overflow-hidden border border-subnavy">
+            <span class="flex-1 bg-subnavy"></span>
+            <span class="flex-1 bg-steel"></span>
+            <span class="flex-1 bg-ice"></span>
+            <span class="flex-1 bg-crimson"></span>
+            <span class="flex-1 bg-crimsonDark"></span>
+          </div>
+        </div>
+
+        <!-- Coluna 2: Contato -->
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-ice mb-4 border-l-2 border-crimson pl-2.5">
+            Contato &amp; Base
+          </h3>
+          <ul class="space-y-2.5 text-sm text-steel font-mono">
+            <li class="flex items-start gap-2">
+              <span class="text-crimson font-bold">&gt;</span>
+              <a href="mailto:contato@subsolo011.com.br" class="hover:text-ice transition-colors break-all">
+                contato@subsolo011.com.br
+              </a>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-crimson font-bold">&gt;</span>
+              <span>WhatsApp: (11) 98420-0110</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-crimson font-bold">&gt;</span>
+              <span>Rua Augusta, 1420 — Galeria Subsolo, Consolação, São Paulo - SP</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-crimson font-bold">&gt;</span>
+              <span>Seg a Sáb: 11h às 20h</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Redes Sociais -->
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-ice mb-4 border-l-2 border-acid pl-2.5">
+            Redes Sociais
+          </h3>
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 px-3 py-2.5 rounded-md bg-obsidian border border-subnavy hover:border-crimson hover:text-crimson transition-colors"
+            >
+              <span>IG</span>
+              <span>Instagram</span>
+            </a>
+            <a
+              href="https://tiktok.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 px-3 py-2.5 rounded-md bg-obsidian border border-subnavy hover:border-acid hover:text-acid transition-colors"
+            >
+              <span>TK</span>
+              <span>TikTok</span>
+            </a>
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 px-3 py-2.5 rounded-md bg-obsidian border border-subnavy hover:border-ice hover:text-ice transition-colors"
+            >
+              <span>X</span>
+              <span>X / Twitter</span>
+            </a>
+            <a
+              href="https://discord.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 px-3 py-2.5 rounded-md bg-obsidian border border-subnavy hover:border-steel hover:text-ice transition-colors"
+            >
+              <span>DC</span>
+              <span>Discord</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna 4: Documentos Legais Obrigatórios -->
+        <div>
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-ice mb-4 border-l-2 border-steel pl-2.5">
+            Documentos Legais
+          </h3>
+          <ul class="space-y-2 font-mono text-xs">
+            <li>
+              <button data-legal="termos" class="text-steel hover:text-crimson transition-colors underline underline-offset-4 text-left">
+                Termos de Uso
+              </button>
+            </li>
+            <li>
+              <button data-legal="privacidade" class="text-steel hover:text-crimson transition-colors underline underline-offset-4 text-left">
+                Política de Privacidade
+              </button>
+            </li>
+            <li>
+              <button data-legal="trocas" class="text-steel hover:text-crimson transition-colors underline underline-offset-4 text-left">
+                Política de Trocas e Devoluções
+              </button>
+            </li>
+            <li>
+              <button data-legal="lgpd" class="text-steel hover:text-crimson transition-colors underline underline-offset-4 text-left">
+                Aviso LGPD (Lei nº 13.709/2018)
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Barra de Copyright -->
+      <div class="mt-10 pt-6 border-t border-subnavy/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-steel">
+        <p>&copy; 2026 SUBSOLO UNDERGROUND &amp; STREETWEAR LTDA. CNPJ 48.291.011/0001-77.</p>
+        <p>Todos os direitos reservados // Feito para a cena urbana.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 6. PAINEL DO CARRINHO (SELEÇÃO MÚLTIPLA + CHECKOUT)                   -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer-wrapper" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-graphite border-l-2 border-subnavy flex flex-col shadow-2xl">
+      <!-- Cabeçalho do Carrinho -->
+      <div class="p-5 border-b border-subnavy flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-extrabold text-xl uppercase tracking-wide flex items-center gap-2">
+            Carrinho
+            <span id="cart-drawer-total-badge" class="px-2 py-0.5 rounded-md bg-crimson text-white font-mono text-xs">0</span>
+          </h2>
+          <p class="font-mono text-[11px] text-steel mt-0.5">Marque as peças que deseja comprar juntas</p>
+        </div>
+        <button
+          id="btn-close-cart"
+          type="button"
+          aria-label="Fechar carrinho"
+          class="p-2 rounded-md bg-obsidian border border-subnavy hover:border-crimson hover:text-crimson transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra Selecionar Todos -->
+      <div id="cart-select-all-bar" class="px-5 py-3 bg-obsidian/70 border-b border-subnavy flex items-center justify-between">
+        <label class="flex items-center gap-2.5 cursor-pointer font-mono text-xs uppercase text-ice select-none">
+          <input id="cart-select-all" type="checkbox" class="custom-checkbox rounded" />
+          <span>Selecionar todos os itens</span>
+        </label>
+        <button
+          id="btn-clear-selected"
+          type="button"
+          class="font-mono text-[11px] text-steel hover:text-crimson uppercase transition-colors"
+        >
+          Limpar selecionados
+        </button>
+      </div>
+
+      <!-- Lista de Itens do Carrinho -->
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Itens renderizados dinamicamente via JS -->
+      </div>
+
+      <!-- Resumo e Botão de Compra Múltipla -->
+      <div class="p-5 bg-obsidian border-t-2 border-subnavy space-y-3">
+        <div class="space-y-1.5 font-mono text-xs">
+          <div class="flex justify-between text-steel">
+            <span>Itens selecionados:</span>
+            <span id="cart-selected-qty" class="text-ice font-bold">0</span>
+          </div>
+          <div class="flex justify-between text-steel">
+            <span>Subtotal:</span>
+            <span id="cart-subtotal" class="text-ice">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-steel">
+            <span>Frete estimado:</span>
+            <span id="cart-shipping" class="text-acid">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-base font-bold pt-2 border-t border-subnavy text-ice">
+            <span>TOTAL:</span>
+            <span id="cart-total" class="text-crimson">R$ 0,00</span>
+          </div>
+        </div>
+
+        <button
+          id="btn-checkout-selected"
+          type="button"
+          class="w-full py-3.5 rounded-md bg-crimson hover:bg-crimsonDark disabled:opacity-40 disabled:cursor-not-allowed text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-[3px_3px_0px_#EDF2F4] transition-all"
+        >
+          Finalizar Compra Selecionada
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE AUTENTICAÇÃO (CRIAR CONTA / LOGIN)                           -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal-wrapper" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" aria-hidden="true">
+    <div id="auth-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md bg-graphite border-2 border-subnavy rounded-xl overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-subnavy flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-extrabold text-xl uppercase">Acesso Subsolo</h2>
+          <p id="auth-context-msg" class="font-mono text-xs text-steel mt-0.5">
+            Entre ou crie sua conta para comprar e anunciar.
+          </p>
+        </div>
+        <button id="btn-close-auth" type="button" aria-label="Fechar" class="p-2 rounded-md bg-obsidian border border-subnavy hover:border-crimson">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Abas Login / Criar Conta -->
+      <div class="grid grid-cols-2 border-b border-subnavy font-mono text-xs uppercase font-bold">
+        <button id="tab-login" type="button" class="py-3 bg-obsidian text-crimson border-b-2 border-crimson">
+          Entrar
+        </button>
+        <button id="tab-register" type="button" class="py-3 bg-graphite text-steel hover:text-ice">
+          Criar Conta
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <!-- Formulário de Login -->
+        <form id="form-login" class="space-y-4">
+          <div>
+            <label for="login-email" class="block font-mono text-xs uppercase text-steel mb-1">E-mail ou @usuário</label>
+            <input
+              id="login-email"
+              type="text"
+              required
+              placeholder="voce@email.com ou @usuario"
+              class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-sm text-ice"
+            />
+          </div>
+          <div>
+            <label for="login-password" class="block font-mono text-xs uppercase text-steel mb-1">Senha</label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              placeholder="••••••"
+              class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-sm text-ice"
+            />
+          </div>
+          <p id="login-error" class="hidden font-mono text-xs text-crimson bg-crimson/10 border border-crimson/40 p-2.5 rounded-md"></p>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#EDF2F4]"
+          >
+            Entrar na Conta
+          </button>
+          <div class="pt-2 border-t border-subnavy/60 text-center">
+            <button
+              id="btn-demo-login"
+              type="button"
+              class="font-mono text-xs text-acid hover:underline"
+            >
+              Entrar com conta demo (@demo.subsolo)
+            </button>
+          </div>
+        </form>
+
+        <!-- Formulário de Cadastro -->
+        <form id="form-register" class="hidden space-y-3.5">
+          <div>
+            <label for="reg-name" class="block font-mono text-xs uppercase text-steel mb-1">Nome Completo *</label>
+            <input
+              id="reg-name"
+              type="text"
+              required
+              placeholder="Ex: Lucas Andrade"
+              class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-sm text-ice"
+            />
+          </div>
+          <div>
+            <label for="reg-handle" class="block font-mono text-xs uppercase text-steel mb-1">@Usuário *</label>
+            <input
+              id="reg-handle"
+              type="text"
+              required
+              placeholder="@lucas.011"
+              class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-sm font-mono text-ice"
+            />
+          </div>
+          <div>
+            <label for="reg-email" class="block font-mono text-xs uppercase text-steel mb-1">E-mail *</label>
+            <input
+              id="reg-email"
+              type="email"
+              required
+              placeholder="lucas@email.com"
+              class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-sm text-ice"
+            />
+          </div>
+          <div>
+            <label for="reg-password" class="block font-mono text-xs uppercase text-steel mb-1">Senha (mín. 4 caracteres) *</label>
+            <input
+              id="reg-password"
+              type="password"
+              required
+              minlength="4"
+              placeholder="Crie uma senha"
+              class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-sm text-ice"
+            />
+          </div>
+          <p id="reg-error" class="hidden font-mono text-xs text-crimson bg-crimson/10 border border-crimson/40 p-2.5 rounded-md"></p>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-md bg-acid hover:brightness-95 text-obsidian font-mono text-xs font-bold uppercase tracking-wider"
+          >
+            Criar Conta Grátis
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CHECKOUT E CONFIRMAÇÃO DE COMPRA MÚLTIPLA                    -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal-wrapper" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" aria-hidden="true">
+    <div id="checkout-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-graphite border-2 border-subnavy rounded-xl shadow-2xl">
+      <div class="p-5 border-b border-subnavy flex items-center justify-between sticky top-0 bg-graphite z-10">
+        <h2 id="checkout-modal-title" class="font-display font-extrabold text-xl uppercase">Resumo do Pedido</h2>
+        <button id="btn-close-checkout" type="button" aria-label="Fechar checkout" class="p-2 rounded-md bg-obsidian border border-subnavy hover:border-crimson">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="checkout-modal-body" class="p-5 sm:p-6">
+        <!-- Renderizado dinamicamente (formulário ou confirmação de pedido) -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE DOCUMENTOS LEGAIS OBRIGATÓRIOS                               -->
+  <!-- ===================================================================== -->
+  <div id="legal-modal-wrapper" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" aria-hidden="true">
+    <div id="legal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-2xl max-h-[85vh] flex flex-col bg-graphite border-2 border-subnavy rounded-xl overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-subnavy flex items-center justify-between">
+        <h2 id="legal-modal-title" class="font-display font-extrabold text-xl uppercase text-ice">Documento Legal</h2>
+        <button id="btn-close-legal" type="button" aria-label="Fechar documento" class="p-2 rounded-md bg-obsidian border border-subnavy hover:border-crimson">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="legal-modal-content" class="p-6 overflow-y-auto space-y-4 text-sm text-steel leading-relaxed">
+        <!-- Conteúdo legal inserido dinamicamente -->
+      </div>
+      <div class="p-4 bg-obsidian border-t border-subnavy flex justify-end">
+        <button id="btn-ok-legal" type="button" class="px-5 py-2 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs font-bold uppercase">
+          Entendi e Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTAINER DE NOTIFICAÇÕES TOAST (SUBSTITUI ALERT/CONFIRM)             -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DA APLICAÇÃO + PERSISTÊNCIA EM NUVEM (FIRESTORE + IN-MEMORY)   -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =====================================================================
+       1. DADOS INICIAIS COM AS 5 IMAGENS ANEXADAS PELO USUÁRIO
+       ===================================================================== */
+    const MODEL_TEMPLATES = [
+      {
+        label: 'Ribcage Tee',
+        src: '3035fbf955639335469179fbab353d69.jpg',
+        fallback: 'https://placehold.co/600x600/12131A/EF233C?text=TEE+ACID+WASH+RIBCAGE'
+      },
+      {
+        label: 'Morveins Thermal',
+        src: 'f6e7583025040704bcaca569bd1c773e.jpg',
+        fallback: 'https://placehold.co/600x600/12131A/EDF2F4?text=LONG+SLEEVE+MORVEINS'
+      },
+      {
+        label: 'Layered Crosses',
+        src: '1765258517fa003e2f699e1946d9f9f9a78cf121ee_thumbnail_405x.jpg',
+        fallback: 'https://placehold.co/600x600/1A1C26/EDF2F4?text=LAYERED+GRUNGE+CROSSES'
+      },
+      {
+        label: 'Baggy Distressed',
+        src: '17720942970e2d82ff906a534970ada805357f9c68_thumbnail_405x.jpg',
+        fallback: 'https://placehold.co/600x600/12131A/8D99AE?text=BAGGY+DENIM+SHREDDED'
+      },
+      {
+        label: 'Crimson Colorblock',
+        src: 'image_b6f0c6.png',
+        fallback: 'https://placehold.co/600x600/2B2D42/EF233C?text=DROP+COLORBLOCK+011'
+      }
+    ];
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'prod-1',
+        title: 'Camiseta Acid Wash "Ribcage Dagger"',
+        price: 189.90,
+        size: 'GG',
+        sizes: ['M', 'G', 'GG', 'XG'],
+        category: 'Camisetas',
+        style: 'Underground',
+        condition: 'Novo',
+        seller: '@vortex.archive',
+        sellerName: 'Vortex Archive SP',
+        image: '3035fbf955639335469179fbab353d69.jpg',
+        fallback: 'https://placehold.co/600x600/12131A/EF233C?text=TEE+ACID+WASH+RIBCAGE',
+        description: 'Camiseta oversized em algodão pesado 280g com lavagem estonada acid wash, estampa frontal de caixa torácica com adaga e tipografia cyber-metal nas mangas. Modelagem boxy autêntica de drop underground.',
+        likes: 47,
+        createdAt: Date.now() - 1000 * 60 * 60 * 2,
+        isInitial: true
+      },
+      {
+        id: 'prod-2',
+        title: 'Long Sleeve Thermal "Morveins Cross"',
+        price: 249.00,
+        size: 'M',
+        sizes: ['P', 'M', 'G', 'GG'],
+        category: 'Manga Longa',
+        style: 'Underground',
+        condition: 'Seminovo',
+        seller: '@kuro.street',
+        sellerName: 'Kuro Lab',
+        image: 'f6e7583025040704bcaca569bd1c773e.jpg',
+        fallback: 'https://placehold.co/600x600/12131A/EDF2F4?text=LONG+SLEEVE+MORVEINS',
+        description: 'Blusa manga longa em malha waffle texturizada preta com arte ornamental gótica grafite e lettering branco "Morveins" em silk de alta definição. Peça usada apenas duas vezes, estado impecável.',
+        likes: 63,
+        createdAt: Date.now() - 1000 * 60 * 60 * 5,
+        isInitial: true
+      },
+      {
+        id: 'prod-3',
+        title: 'Layered Grunge Tee "Dark Crosses"',
+        price: 279.90,
+        size: 'G',
+        sizes: ['P', 'M', 'G', 'GG'],
+        category: 'Manga Longa',
+        style: 'Streetwear',
+        condition: 'Novo',
+        seller: '@cyber.archive',
+        sellerName: 'Cyber Archive',
+        image: '1765258517fa003e2f699e1946d9f9f9a78cf121ee_thumbnail_405x.jpg',
+        fallback: 'https://placehold.co/600x600/1A1C26/EDF2F4?text=LAYERED+GRUNGE+CROSSES',
+        description: 'Peça dupla camada (fake two-piece) unindo camiseta off-white estampada com cruzes, caligrafia manuscrita e gráficos sombrios a mangas longas cinza grafite com grafismo tribal. Destaque absoluto no streetwear contemporâneo.',
+        likes: 82,
+        createdAt: Date.now() - 1000 * 60 * 60 * 9,
+        isInitial: true
+      },
+      {
+        id: 'prod-4',
+        title: 'Calça Baggy Denim "Shredded Void"',
+        price: 389.00,
+        size: '42',
+        sizes: ['38', '40', '42', '44'],
+        category: 'Calças',
+        style: 'Streetwear',
+        condition: 'Vintage',
+        seller: '@ruas.br',
+        sellerName: 'Ruas Archive BR',
+        image: '17720942970e2d82ff906a534970ada805357f9c68_thumbnail_405x.jpg',
+        fallback: 'https://placehold.co/600x600/12131A/8D99AE?text=BAGGY+DENIM+SHREDDED',
+        description: 'Jeans wide-leg super baggy em lavagem preto estonado com rasgos profundos em camadas por toda a perna e bordado gótico exclusivo no bolso traseiro. Caimento largo perfeito para tênis chunky.',
+        likes: 114,
+        createdAt: Date.now() - 1000 * 60 * 60 * 14,
+        isInitial: true
+      },
+      {
+        id: 'prod-5',
+        title: 'Jaqueta Corta-Vento Colorblock "Crimson Drop"',
+        price: 329.90,
+        size: 'G',
+        sizes: ['P', 'M', 'G', 'GG'],
+        category: 'Jaquetas',
+        style: 'Streetwear',
+        condition: 'Novo',
+        seller: '@subsolo.drop',
+        sellerName: 'Subsolo Oficial',
+        image: 'image_b6f0c6.png',
+        fallback: 'https://placehold.co/600x600/2B2D42/EF233C?text=DROP+COLORBLOCK+011',
+        description: 'Edição cápsula inspirada na paleta oficial do drop 011: recortes colorblock em grafite noturno (#2B2D42), aço frio (#8D99AE), gelo (#EDF2F4) e vermelho carmesim (#EF233C / #D90429). Nylon ripstop resistente à garoa com forro telado.',
+        likes: 51,
+        createdAt: Date.now() - 1000 * 60 * 60 * 20,
+        isInitial: true
+      }
+    ];
+
+    /* =====================================================================
+       2. DOCUMENTOS LEGAIS OBRIGATÓRIOS (TEXTOS COMPLETOS)
+       ===================================================================== */
+    const LEGAL_DOCS = {
+      termos: {
+        title: 'Termos de Uso — SUBSOLO // 011',
+        body: `
+          <p class="font-mono text-xs text-acid">Última atualização: Novembro de 2026</p>
+          <h3 class="text-ice font-bold text-base">1. Aceitação dos Termos</h3>
+          <p>Ao criar uma conta, navegar ou realizar transações na plataforma <strong>SUBSOLO // 011</strong>, você concorda integralmente com estes Termos de Uso. Nossa plataforma atua como intermediadora de compra e revenda de vestuário Underground e Streetwear entre usuários cadastrados.</p>
+          <h3 class="text-ice font-bold text-base">2. Cadastro e Responsabilidade da Conta</h3>
+          <p>Para anunciar peças ou concluir compras, o usuário deve manter dados verdadeiros e atualizados. O titular é integralmente responsável pela guarda de sua senha e por todas as postagens feitas em seu @usuário.</p>
+          <h3 class="text-ice font-bold text-base">3. Regras para Anúncios e Revendas</h3>
+          <p>É estritamente proibida a comercialização de itens ilícitos ou falsificações anunciadas como originais. Todas as fotos e descrições devem refletir fielmente o estado real da peça (Novo, Seminovo ou Vintage). A SUBSOLO reserva-se o direito de remover anúncios fora dos padrões da comunidade.</p>
+          <h3 class="text-ice font-bold text-base">4. Pagamentos e Repasses</h3>
+          <p>Os valores das compras ficam protegidos até a confirmação de entrega ao comprador, garantindo segurança contra fraudes para ambas as partes.</p>
+        `
+      },
+      privacidade: {
+        title: 'Política de Privacidade',
+        body: `
+          <p class="font-mono text-xs text-acid">Transparência no tratamento de informações</p>
+          <h3 class="text-ice font-bold text-base">1. Dados Coletados</h3>
+          <p>Coletamos apenas os dados essenciais para o funcionamento do marketplace: nome completo, @usuário, e-mail, dados de endereço para entrega, histórico de pedidos e imagens/descrições enviadas voluntariamente em anúncios.</p>
+          <h3 class="text-ice font-bold text-base">2. Finalidade do Uso</h3>
+          <p>Seus dados são utilizados para autenticar seu acesso, processar compras múltiplas no carrinho, viabilizar a postagem de peças para venda, prevenir fraudes e aprimorar a exibição de recomendações.</p>
+          <h3 class="text-ice font-bold text-base">3. Compartilhamento Seguro</h3>
+          <p>Não vendemos seus dados pessoais a terceiros. Informações de entrega são compartilhadas exclusivamente com operadores logísticos e meios de pagamento estritamente necessários para finalizar sua compra.</p>
+        `
+      },
+      trocas: {
+        title: 'Política de Trocas e Devoluções',
+        body: `
+          <p class="font-mono text-xs text-acid">Conforme o Código de Defesa do Consumidor (Lei nº 8.078/1990)</p>
+          <h3 class="text-ice font-bold text-base">1. Direito de Arrependimento (7 dias)</h3>
+          <p>Nos termos do Art. 49 do CDC, você tem até <strong>7 (sete) dias corridos</strong> após o recebimento da encomenda para solicitar devolução por arrependimento, com reembolso integral do valor pago, desde que a peça seja devolvida nas mesmas condições em que foi recebida.</p>
+          <h3 class="text-ice font-bold text-base">2. Peça Diferente do Anunciado ou com Defeito</h3>
+          <p>Caso a roupa apresente defeito oculto não informado na descrição ou divergência de tamanho/modelo, o comprador pode abrir mediação em até 30 dias pelo e-mail <strong>contato@subsolo011.com.br</strong> com fotos da peça.</p>
+          <h3 class="text-ice font-bold text-base">3. Estorno em Compras Múltiplas</h3>
+          <p>Em pedidos com múltiplas roupas selecionadas no carrinho, é possível solicitar devolução parcial de apenas um item específico, recebendo o estorno proporcional via PIX ou estorno na fatura do cartão.</p>
+        `
+      },
+      lgpd: {
+        title: 'Aviso LGPD — Lei Geral de Proteção de Dados',
+        body: `
+          <p class="font-mono text-xs text-acid">Em conformidade com a Lei nº 13.709/2018</p>
+          <h3 class="text-ice font-bold text-base">1. Direitos do Titular dos Dados</h3>
+          <p>Você tem o direito de solicitar a qualquer momento: confirmação da existência de tratamento, acesso aos seus dados, correção de informações incompletas, anonimização, portabilidade ou exclusão definitiva da sua conta e dados pessoais.</p>
+          <h3 class="text-ice font-bold text-base">2. Encarregado pelo Tratamento de Dados (DPO)</h3>
+          <p>Para exercer qualquer direito previsto na LGPD, entre em contato diretamente com nosso Encarregado de Proteção de Dados através do canal dedicado: <strong>dpo@subsolo011.com.br</strong>.</p>
+          <h3 class="text-ice font-bold text-base">3. Segurança e Retenção</h3>
+          <p>Adotamos medidas técnicas e administrativas para proteger os dados contra acessos não autorizados, mantendo registros apenas pelo período necessário ao cumprimento de obrigações legais e contratuais.</p>
+        `
+      }
+    };
+
+    /* =====================================================================
+       3. ESTADO CENTRAL DA APLICAÇÃO
+       ===================================================================== */
+    const state = {
+      view: 'home',            // 'home' | 'product' | 'feed' | 'sell' | 'account'
+      previousView: 'home',
+      selectedProductId: null,
+      selectedDetailSize: null,
+      products: [...INITIAL_PRODUCTS],
+      homeOrderIds: [],        // Ordem embaralhada da tela principal
+      filterStyle: 'Todos',
+      searchQuery: '',
+      accounts: [
+        {
+          id: 'acc-demo',
+          name: 'Alex Subsolo',
+          handle: '@demo.subsolo',
+          email: 'demo@subsolo.com',
+          password: '1234'
+        }
+      ],
+      currentUser: null,       // { id, name, handle, email }
+      cart: [],                // [{ cartKey, productId, size, qty, selected }]
+      likedIds: [],            // ['prod-1', ...]
+      orders: [],              // [{ id, date, items, subtotal, shipping, discount, total, payment, address }]
+      pendingAction: null,     // Callback executado automaticamente após login/cadastro
+      sellImageSrc: MODEL_TEMPLATES[0].src,
+      sellImageFallback: MODEL_TEMPLATES[0].fallback
+    };
+
+    /* =====================================================================
+       4. PERSISTÊNCIA EM NUVEM (FIRESTORE COM FALLBACK IN-MEMORY SEGURO)
+       ===================================================================== */
+    let db = null;
+    let auth = null;
+    let fbUser = null;
+    let appId = typeof __app_id !== 'undefined' ? __app_id : 'subsolo-streetwear-app';
+    let remotePostsMap = new Map();
+
+    async function initCloudPersistence() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          return; // Opera perfeitamente em memória se não houver config no ambiente
+        }
+        const firebaseConfig = typeof __firebase_config === 'string'
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // REGRA 3: Autenticar ANTES de qualquer consulta ao Firestore
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          fbUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          fbUser = cred.user;
+        }
+
+        if (!fbUser) return;
+
+        // Carrega estado privado do usuário (conta logada, contas criadas, carrinho, curtidas, pedidos)
+        const userStateRef = doc(db, 'artifacts', appId, 'users', fbUser.uid, 'userdata', 'state');
+        const userSnap = await getDoc(userStateRef);
+        if (userSnap.exists()) {
+          const data = userSnap.data();
+          if (Array.isArray(data.accounts) && data.accounts.length > 0) {
+            state.accounts = data.accounts;
+          }
+          if (data.currentUser) state.currentUser = data.currentUser;
+          if (Array.isArray(data.cart)) state.cart = data.cart;
+          if (Array.isArray(data.likedIds)) state.likedIds = data.likedIds;
+          if (Array.isArray(data.orders)) state.orders = data.orders;
+          updateAllUI();
+        }
+
+        // REGRA 1 e 2: Escuta posts públicos sem orderBy/where complexos, ordenando em memória
+        const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
+        onSnapshot(
+          postsCol,
+          (snapshot) => {
+            remotePostsMap.clear();
+            snapshot.forEach((docSnap) => {
+              const p = docSnap.data();
+              if (p && p.title) {
+                remotePostsMap.set(docSnap.id, { ...p, id: docSnap.id, isRemote: true });
+              }
+            });
+            mergeProductsAndSync();
+          },
+          (error) => {
+            console.warn('Aviso ao sincronizar posts:', error.message);
+          }
+        );
+      } catch (err) {
+        console.warn('Modo sessão local ativo:', err.message);
+      }
+    }
+
+    function mergeProductsAndSync() {
+      const remoteList = Array.from(remotePostsMap.values());
+      // Mantém os 5 produtos iniciais + posts criados na nuvem (evitando duplicados)
+      const localOnly = state.products.filter(p => !p.isInitial && !p.isRemote);
+      state.products = [...remoteList, ...localOnly, ...INITIAL_PRODUCTS];
+
+      // Garante que novos IDs entrem na lista embaralhada da Home (no topo)
+      const existingSet = new Set(state.homeOrderIds);
+      const newIds = state.products.map(p => p.id).filter(id => !existingSet.has(id));
+      state.homeOrderIds = [...newIds, ...state.homeOrderIds.filter(id => state.products.some(p => p.id === id))];
+
+      updateAllUI();
+    }
+
+    async function persistUserState() {
+      if (!db || !fbUser) return;
+      try {
+        const userStateRef = doc(db, 'artifacts', appId, 'users', fbUser.uid, 'userdata', 'state');
+        await setDoc(userStateRef, {
+          accounts: state.accounts,
+          currentUser: state.currentUser,
+          cart: state.cart,
+          likedIds: state.likedIds,
+          orders: state.orders,
+          updatedAt: Date.now()
+        });
+      } catch (err) {
+        console.warn('Não foi possível salvar estado privado:', err.message);
+      }
+    }
+
+    async function persistNewPost(postObj) {
+      if (!db || !fbUser) return null;
+      try {
+        const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
+        const docRef = await addDoc(postsCol, {
+          title: postObj.title,
+          price: postObj.price,
+          size: postObj.size,
+          sizes: postObj.sizes,
+          category: postObj.category,
+          style: postObj.style,
+          condition: postObj.condition,
+          seller: postObj.seller,
+          sellerName: postObj.sellerName,
+          image: postObj.image,
+          fallback: postObj.fallback,
+          description: postObj.description,
+          likes: postObj.likes,
+          createdAt: postObj.createdAt,
+          authorUid: fbUser.uid
+        });
+        return docRef.id;
+      } catch (err) {
+        console.warn('Post mantido em memória da sessão:', err.message);
+        return null;
+      }
+    }
+
+    async function deleteRemotePost(postId) {
+      if (!db || !fbUser) return;
+      try {
+        const postRef = doc(db, 'artifacts', appId, 'public', 'data', 'posts', postId);
+        await deleteDoc(postRef);
+      } catch (err) {
+        console.warn('Erro ao remover post remoto:', err.message);
+      }
+    }
+
+    /* =====================================================================
+       5. UTILITÁRIOS (FORMATAÇÃO, SHUFFLE, TOAST, COMPRESSÃO DE IMAGEM)
+       ===================================================================== */
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function timeAgo(timestamp) {
+      const diffSec = Math.max(1, Math.floor((Date.now() - timestamp) / 1000));
+      if (diffSec < 60) return 'Agora mesmo';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `Há ${diffMin} min`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `Há ${diffHr}h`;
+      const diffDays = Math.floor(diffHr / 24);
+      return `Há ${diffDays}d`;
+    }
+
+    // Fisher-Yates Shuffle para recomendações aleatórias reais
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function shuffleHomeRecommendations(notify = false) {
+      state.homeOrderIds = shuffleArray(state.products.map(p => p.id));
+      renderHomeGrid();
+      if (notify) {
+        showToast('Recomendações embaralhadas!', 'info');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const colors = {
+        success: 'bg-graphite border-acid text-ice',
+        error: 'bg-graphite border-crimson text-ice',
+        info: 'bg-graphite border-steel text-ice'
+      };
+      const dotColor = type === 'success' ? 'bg-acid' : type === 'error' ? 'bg-crimson' : 'bg-steel';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg border-2 shadow-xl font-mono text-xs ${colors[type] || colors.info} view-enter`;
+      toast.innerHTML = `
+        <span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span>
+        <span class="flex-1 leading-snug">${escapeHTML(message)}</span>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+
+    // Comprime imagem enviada via input file para manter performance e compatibilidade
+    function compressUploadedImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Imagem inválida'));
+          img.onload = () => {
+            const maxDim = 720;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getProductById(id) {
+      return state.products.find(p => p.id === id);
+    }
+
+    function getStyleBadgeClass(style) {
+      return style === 'Underground'
+        ? 'bg-acid text-obsidian'
+        : 'bg-crimson text-white';
+    }
+
+    /* =====================================================================
+       6. NAVEGAÇÃO ENTRE VIEWS (SEM RECARREGAR A PÁGINA)
+       ===================================================================== */
+    function navigateTo(viewName, options = {}) {
+      if (viewName === 'sell' && !state.currentUser) {
+        openAuthModal('Crie sua conta ou faça login para anunciar uma peça no Subsolo.', () => {
+          navigateTo('sell');
+        });
+        return;
+      }
+
+      if (state.view !== viewName) {
+        state.previousView = state.view;
+      }
+      state.view = viewName;
+
+      const views = ['home', 'product', 'feed', 'sell', 'account'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      // Destaca aba ativa no Header Desktop
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        const isActive = btn.dataset.nav === viewName;
+        btn.classList.toggle('bg-crimson', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('font-bold', isActive);
+        btn.classList.toggle('text-steel', !isActive);
+        btn.classList.toggle('hover:text-ice', !isActive);
+      });
+
+      if (viewName === 'home') {
+        if (options.filterStyle) {
+          state.filterStyle = options.filterStyle;
+        }
+        renderHomeGrid();
+      } else if (viewName === 'product') {
+        renderProductDetail();
+      } else if (viewName === 'feed') {
+        renderQuickFeed();
+        const feedEl = document.getElementById('quick-feed-list');
+        if (feedEl && options.scrollTop) feedEl.scrollTop = 0;
+      } else if (viewName === 'sell') {
+        renderSellViewMeta();
+      } else if (viewName === 'account') {
+        renderAccountView();
+      }
+
+      closeMenuDrawer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProductPage(productId) {
+      const prod = getProductById(productId);
+      if (!prod) return;
+      state.selectedProductId = productId;
+      state.selectedDetailSize = prod.size;
+      navigateTo('product');
+    }
+
+    /* =====================================================================
+       7. RENDERIZAÇÃO: HEADER, DRAWER E HOME (BLOCOS QUADRADOS)
+       ===================================================================== */
+    function updateHeaderAndDrawer() {
+      const userLabel = document.getElementById('header-user-label');
+      const userAvatar = document.getElementById('header-user-avatar');
+      const drawerCard = document.getElementById('drawer-user-card');
+
+      if (state.currentUser) {
+        const initials = state.currentUser.name
+          .split(' ')
+          .slice(0, 2)
+          .map(w => w[0])
+          .join('')
+          .toUpperCase();
+        userLabel.textContent = state.currentUser.handle;
+        userAvatar.textContent = initials;
+        userAvatar.className = 'w-6 h-6 rounded-md bg-acid text-obsidian flex items-center justify-center text-xs font-extrabold';
+
+        drawerCard.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-md bg-acid text-obsidian font-mono font-extrabold flex items-center justify-center text-sm shrink-0">
+              ${escapeHTML(initials)}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-sm text-ice truncate">${escapeHTML(state.currentUser.name)}</p>
+              <p class="font-mono text-xs text-acid truncate">${escapeHTML(state.currentUser.handle)}</p>
+            </div>
+          </div>
+          <div class="mt-3 flex gap-2">
+            <button id="drawer-go-account" class="flex-1 py-1.5 rounded-md bg-surface hover:bg-subnavy font-mono text-[11px] uppercase text-ice transition-colors">
+              Perfil
+            </button>
+            <button id="drawer-logout-btn" class="flex-1 py-1.5 rounded-md bg-crimson/20 hover:bg-crimson text-crimson hover:text-white border border-crimson/40 font-mono text-[11px] uppercase transition-colors">
+              Sair
+            </button>
+          </div>
+        `;
+
+        document.getElementById('drawer-go-account')?.addEventListener('click', () => navigateTo('account'));
+        document.getElementById('drawer-logout-btn')?.addEventListener('click', handleLogout);
+      } else {
+        userLabel.textContent = 'Entrar';
+        userAvatar.className = 'w-6 h-6 rounded-md bg-subnavy text-ice flex items-center justify-center text-xs font-bold';
+        userAvatar.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        `;
+
+        drawerCard.innerHTML = `
+          <p class="font-mono text-xs text-steel mb-2.5">Entre para comprar várias peças ou anunciar seu acervo.</p>
+          <button id="drawer-login-btn" class="w-full py-2.5 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs font-bold uppercase transition-colors">
+            Entrar / Criar Conta
+          </button>
+        `;
+        document.getElementById('drawer-login-btn')?.addEventListener('click', () => {
+          closeMenuDrawer();
+          openAuthModal();
+        });
+      }
+
+      // Contadores de carrinho
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge-count').textContent = totalItems;
+      document.getElementById('drawer-cart-count').textContent = totalItems;
+      document.getElementById('cart-drawer-total-badge').textContent = totalItems;
+    }
+
+    function renderHomeGrid() {
+      const grid = document.getElementById('home-products-grid');
+
+      // Atualiza visual dos botões de filtro
+      document.querySelectorAll('.filter-style-btn').forEach(btn => {
+        const active = btn.dataset.filterStyle === state.filterStyle;
+        btn.classList.toggle('bg-crimson', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-steel', !active);
+        btn.classList.toggle('hover:text-ice', !active);
+      });
+
+      // Ordena conforme homeOrderIds (aleatório)
+      const ordered = state.homeOrderIds
+        .map(id => getProductById(id))
+        .filter(Boolean);
+
+      // Aplica filtro de estilo e busca
+      const query = state.searchQuery.trim().toLowerCase();
+      const filtered = ordered.filter(p => {
+        const matchStyle = state.filterStyle === 'Todos' || p.style === state.filterStyle;
+        const matchSearch = !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.seller.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.style.toLowerCase().includes(query);
+        return matchStyle && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center rounded-xl bg-graphite border-2 border-dashed border-subnavy">
+            <p class="font-display font-bold text-xl text-ice uppercase">Nenhuma peça encontrada</p>
+            <p class="font-mono text-xs text-steel mt-2">Tente outro termo ou limpe os filtros de estilo.</p>
+            <button id="btn-reset-filters" class="mt-4 px-4 py-2 rounded-md bg-crimson text-white font-mono text-xs font-bold uppercase">
+              Mostrar Todas as Peças
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-reset-filters')?.addEventListener('click', () => {
+          state.filterStyle = 'Todos';
+          state.searchQuery = '';
+          document.getElementById('home-search-input').value = '';
+          renderHomeGrid();
+        });
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isLiked = state.likedIds.includes(p.id);
+        return `
+          <article
+            data-open-product="${escapeHTML(p.id)}"
+            class="group cursor-pointer rounded-xl bg-graphite border-2 border-subnavy hover:border-crimson transition-all duration-200 overflow-hidden flex flex-col hover:-translate-y-1 shadow-lg"
+          >
+            <!-- Bloco Quadrado Principal da Peça -->
+            <div class="aspect-square w-full bg-obsidian relative overflow-hidden">
+              <img
+                src="${escapeHTML(p.image)}"
+                alt="${escapeHTML(p.title)}"
+                onerror="this.onerror=null; this.src='${escapeHTML(p.fallback)}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <!-- Tags superiores -->
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-md font-mono text-[10px] font-bold uppercase tracking-wider ${getStyleBadgeClass(p.style)}">
+                  ${escapeHTML(p.style)}
+                </span>
+                <span class="px-2 py-1 rounded-md bg-obsidian/85 backdrop-blur-sm border border-subnavy text-ice font-mono text-[10px] uppercase">
+                  ${escapeHTML(p.condition)}
+                </span>
+              </div>
+
+              <!-- Botão Curtir Rápido -->
+              <button
+                type="button"
+                data-toggle-like="${escapeHTML(p.id)}"
+                aria-label="Curtir peça"
+                class="absolute top-3 right-3 w-9 h-9 rounded-md bg-obsidian/80 backdrop-blur-sm border ${isLiked ? 'border-crimson text-crimson' : 'border-subnavy text-ice hover:border-crimson'} flex items-center justify-center transition-colors"
+              >
+                <svg class="w-4 h-4" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </button>
+
+              <!-- Tag de Tamanho no canto inferior direito -->
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-obsidian/90 border border-ice/30 text-ice font-mono text-xs font-bold">
+                TAM ${escapeHTML(p.size)}
+              </span>
+            </div>
+
+            <!-- Informações do Bloco -->
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <p class="font-mono text-[11px] text-steel truncate">${escapeHTML(p.seller)} &bull; ${escapeHTML(p.category)}</p>
+                <h3 class="mt-1 font-bold text-sm sm:text-base text-ice group-hover:text-crimson transition-colors line-clamp-2">
+                  ${escapeHTML(p.title)}
+                </h3>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-subnavy/60">
+                <span class="font-mono font-bold text-lg text-ice">${formatBRL(p.price)}</span>
+                <span class="font-mono text-[11px] uppercase text-acid group-hover:translate-x-0.5 transition-transform">
+                  Ver peça &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Eventos nos blocos
+      grid.querySelectorAll('[data-open-product]').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-toggle-like]')) return;
+          openProductPage(card.dataset.openProduct);
+        });
+      });
+
+      grid.querySelectorAll('[data-toggle-like]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleLike(btn.dataset.toggleLike);
+        });
+      });
+    }
+
+    /* =====================================================================
+       8. RENDERIZAÇÃO: PÁGINA COMPLETA DO PRODUTO
+       ===================================================================== */
+    function renderProductDetail() {
+      const prod = getProductById(state.selectedProductId);
+      if (!prod) {
+        navigateTo('home');
+        return;
+      }
+
+      document.getElementById('product-breadcrumb').textContent = `${prod.style} // ${prod.category} // ${prod.size}`;
+      const isLiked = state.likedIds.includes(prod.id);
+      const sizesList = Array.isArray(prod.sizes) && prod.sizes.length ? prod.sizes : [prod.size];
+      if (!sizesList.includes(state.selectedDetailSize)) {
+        state.selectedDetailSize = prod.size;
+      }
+
+      const container = document.getElementById('product-detail-container');
+      container.innerHTML = `
+        <!-- Coluna Esquerda: Foto em Destaque -->
+        <div class="lg:col-span-6">
+          <div class="aspect-square rounded-xl bg-graphite border-2 border-subnavy overflow-hidden relative">
+            <img
+              src="${escapeHTML(prod.image)}"
+              alt="${escapeHTML(prod.title)}"
+              onerror="this.onerror=null; this.src='${escapeHTML(prod.fallback)}';"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute top-4 left-4 flex gap-2">
+              <span class="px-3 py-1 rounded-md font-mono text-xs font-bold uppercase ${getStyleBadgeClass(prod.style)}">
+                ${escapeHTML(prod.style)}
+              </span>
+              <span class="px-3 py-1 rounded-md bg-obsidian/90 border border-subnavy font-mono text-xs uppercase text-ice">
+                ${escapeHTML(prod.condition)}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Detalhes, Vendedor, Tamanhos e Ações -->
+        <div class="lg:col-span-6 flex flex-col justify-between bg-graphite border-2 border-subnavy rounded-xl p-6 sm:p-8 space-y-6">
+          <div class="space-y-5">
+            <!-- Vendedor e Curtir -->
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-subnavy">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-md bg-subnavy text-ice font-mono font-bold flex items-center justify-center">
+                  ${escapeHTML(prod.seller.replace('@', '').slice(0, 2).toUpperCase())}
+                </div>
+                <div>
+                  <p class="font-mono text-sm font-bold text-ice flex items-center gap-1.5">
+                    ${escapeHTML(prod.seller)}
+                    <span class="px-1.5 py-0.5 rounded bg-acid/15 text-acid text-[10px]">VERIFICADO</span>
+                  </p>
+                  <p class="font-mono text-xs text-steel">Publicado ${timeAgo(prod.createdAt)}</p>
+                </div>
+              </div>
+
+              <button
+                id="btn-detail-like"
+                type="button"
+                class="flex items-center gap-2 px-3 py-2 rounded-md bg-obsidian border ${isLiked ? 'border-crimson text-crimson' : 'border-subnavy text-steel hover:text-ice'} font-mono text-xs transition-colors"
+              >
+                <svg class="w-4 h-4" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+                <span>${prod.likes}</span>
+              </button>
+            </div>
+
+            <!-- Título e Preço -->
+            <div>
+              <p class="font-mono text-xs uppercase text-steel">${escapeHTML(prod.category)} // Condição: <span class="text-ice">${escapeHTML(prod.condition)}</span></p>
+              <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-ice uppercase mt-1 leading-tight">
+                ${escapeHTML(prod.title)}
+              </h1>
+              <div class="mt-3 flex items-baseline gap-3">
+                <span class="font-mono font-bold text-3xl text-crimson">${formatBRL(prod.price)}</span>
+                <span class="font-mono text-xs text-acid">ou ${formatBRL(prod.price * 0.95)} no PIX (5% OFF)</span>
+              </div>
+            </div>
+
+            <!-- Descrição -->
+            <div class="p-4 rounded-lg bg-obsidian/80 border border-subnavy/80">
+              <p class="font-mono text-[11px] uppercase text-steel mb-1.5">Descrição da Peça</p>
+              <p class="text-sm text-ice/90 leading-relaxed">${escapeHTML(prod.description)}</p>
+            </div>
+
+            <!-- Seletor de Tamanho -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs uppercase text-steel">Selecione o Tamanho:</span>
+                <span class="font-mono text-xs text-acid">Selecionado: ${escapeHTML(state.selectedDetailSize)}</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${sizesList.map(sz => {
+                  const active = sz === state.selectedDetailSize;
+                  return `
+                    <button
+                      type="button"
+                      data-select-size="${escapeHTML(sz)}"
+                      class="min-w-[52px] px-3.5 py-2.5 rounded-md font-mono text-xs font-bold uppercase border-2 transition-colors ${
+                        active
+                          ? 'bg-ice text-obsidian border-ice'
+                          : 'bg-obsidian text-steel border-subnavy hover:border-ice hover:text-ice'
+                      }"
+                    >
+                      ${escapeHTML(sz)}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões de Ação: Adicionar ao Carrinho + Comprar Agora -->
+          <div class="pt-4 border-t border-subnavy grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              id="btn-detail-add-cart"
+              type="button"
+              class="py-3.5 px-4 rounded-md bg-obsidian hover:bg-surface border-2 border-ice text-ice font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+            >
+              + Adicionar ao Carrinho
+            </button>
+            <button
+              id="btn-detail-buy-now"
+              type="button"
+              class="py-3.5 px-4 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs font-bold uppercase tracking-wider shadow-[3px_3px_0px_#EDF2F4] active:translate-y-0.5 transition-all"
+            >
+              Comprar Agora &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Listeners dos botões da página do produto
+      document.getElementById('btn-detail-like')?.addEventListener('click', () => toggleLike(prod.id));
+      container.querySelectorAll('[data-select-size]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDetailSize = btn.dataset.selectSize;
+          renderProductDetail();
+        });
+      });
+
+      document.getElementById('btn-detail-add-cart')?.addEventListener('click', () => {
+        addToCart(prod.id, state.selectedDetailSize);
+      });
+
+      document.getElementById('btn-detail-buy-now')?.addEventListener('click', () => {
+        const executeBuyNow = () => {
+          // Desmarca itens anteriores para focar nesta compra imediata ou adiciona e seleciona
+          state.cart.forEach(item => { item.selected = false; });
+          addToCart(prod.id, state.selectedDetailSize, true);
+          openCheckoutModal();
+        };
+
+        if (!state.currentUser) {
+          openAuthModal('Faça login ou crie sua conta para finalizar sua compra com segurança.', executeBuyNow);
+        } else {
+          executeBuyNow();
+        }
+      });
+
+      // Renderiza relacionados
+      const related = shuffleArray(state.products.filter(p => p.id !== prod.id)).slice(0, 4);
+      const relatedGrid = document.getElementById('product-related-grid');
+      relatedGrid.innerHTML = related.map(r => `
+        <div
+          data-related-id="${escapeHTML(r.id)}"
+          class="cursor-pointer rounded-lg bg-graphite border border-subnavy hover:border-crimson overflow-hidden transition-colors"
+        >
+          <div class="aspect-square bg-obsidian overflow-hidden">
+            <img
+              src="${escapeHTML(r.image)}"
+              alt="${escapeHTML(r.title)}"
+              onerror="this.onerror=null; this.src='${escapeHTML(r.fallback)}';"
+              class="w-full h-full object-cover hover:scale-105 transition-transform"
+            />
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-ice truncate">${escapeHTML(r.title)}</p>
+            <p class="font-mono text-xs text-crimson font-bold mt-1">${formatBRL(r.price)}</p>
+          </div>
+        </div>
+      `).join('');
+
+      relatedGrid.querySelectorAll('[data-related-id]').forEach(el => {
+        el.addEventListener('click', () => openProductPage(el.dataset.relatedId));
+      });
+    }
+
+    /* =====================================================================
+       9. RENDERIZAÇÃO: ÁREA DE POSTS RÁPIDOS (SCROLL-SNAP DO MAIS NOVO)
+       ===================================================================== */
+    function renderQuickFeed() {
+      const feedList = document.getElementById('quick-feed-list');
+
+      // Ordena do mais recente para o mais antigo
+      const sortedPosts = [...state.products].sort((a, b) => b.createdAt - a.createdAt);
+
+      feedList.innerHTML = sortedPosts.map((p, idx) => {
+        const isLiked = state.likedIds.includes(p.id);
+        return `
+          <article class="feed-snap-item h-[78vh] min-h-[540px] max-h-[820px] p-4 sm:p-6 flex items-center justify-center border-b border-subnavy/70">
+            <div class="w-full h-full max-w-3xl bg-graphite border-2 border-subnavy rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-2xl">
+              <!-- Imagem do Post -->
+              <div class="md:col-span-7 bg-obsidian relative overflow-hidden h-64 sm:h-80 md:h-full">
+                <img
+                  src="${escapeHTML(p.image)}"
+                  alt="${escapeHTML(p.title)}"
+                  onerror="this.onerror=null; this.src='${escapeHTML(p.fallback)}';"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute top-3 left-3 flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-bold uppercase ${getStyleBadgeClass(p.style)}">
+                    ${escapeHTML(p.style)}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-md bg-obsidian/85 border border-subnavy font-mono text-[11px] text-ice">
+                    #${idx + 1} RECENTE
+                  </span>
+                </div>
+                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-obsidian/85 border border-ice/30 font-mono text-xs font-bold text-ice">
+                  TAM ${escapeHTML(p.size)} &bull; ${escapeHTML(p.condition)}
+                </span>
+              </div>
+
+              <!-- Painel de Informações e Ações Rápidas -->
+              <div class="md:col-span-5 p-5 flex flex-col justify-between gap-4 overflow-y-auto">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between border-b border-subnavy pb-3">
+                    <div>
+                      <p class="font-mono text-xs font-bold text-acid">${escapeHTML(p.seller)}</p>
+                      <p class="font-mono text-[11px] text-steel">${timeAgo(p.createdAt)}</p>
+                    </div>
+                    <span class="font-mono text-[11px] px-2 py-1 rounded bg-obsidian border border-subnavy text-steel uppercase">
+                      ${escapeHTML(p.category)}
+                    </span>
+                  </div>
+
+                  <h3 class="font-display font-extrabold text-xl sm:text-2xl text-ice uppercase leading-tight">
+                    ${escapeHTML(p.title)}
+                  </h3>
+
+                  <p class="font-mono font-bold text-2xl text-crimson">${formatBRL(p.price)}</p>
+
+                  <p class="text-xs sm:text-sm text-steel leading-relaxed line-clamp-4">
+                    ${escapeHTML(p.description)}
+                  </p>
+                </div>
+
+                <!-- Ações Rápidas do Post -->
+                <div class="space-y-2.5 pt-3 border-t border-subnavy">
+                  <div class="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      data-feed-like="${escapeHTML(p.id)}"
+                      class="py-2.5 px-3 rounded-md border font-mono text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
+                        isLiked
+                          ? 'bg-crimson/20 border-crimson text-crimson'
+                          : 'bg-obsidian border-subnavy text-ice hover:border-crimson'
+                      }"
+                    >
+                      <svg class="w-4 h-4" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      </svg>
+                      <span>Curtir (${p.likes})</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-feed-open="${escapeHTML(p.id)}"
+                      class="py-2.5 px-3 rounded-md bg-obsidian hover:bg-surface border border-ice/40 text-ice font-mono text-xs font-bold uppercase transition-colors"
+                    >
+                      Ver Peça
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-feed-cart="${escapeHTML(p.id)}"
+                    class="w-full py-3 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#EDF2F4] transition-all"
+                  >
+                    + Adicionar Direto ao Carrinho
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Listeners do Feed
+      feedList.querySelectorAll('[data-feed-like]').forEach(btn => {
+        btn.addEventListener('click', () => toggleLike(btn.dataset.feedLike));
+      });
+      feedList.querySelectorAll('[data-feed-open]').forEach(btn => {
+        btn.addEventListener('click', () => openProductPage(btn.dataset.feedOpen));
+      });
+      feedList.querySelectorAll('[data-feed-cart]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const prod = getProductById(btn.dataset.feedCart);
+          if (prod) addToCart(prod.id, prod.size);
+        });
+      });
+    }
+
+    /* =====================================================================
+       10. TELA VENDER / CRIAR POST DE VENDA
+       ===================================================================== */
+    function initSellTemplatePicker() {
+      const picker = document.getElementById('sell-template-picker');
+      picker.innerHTML = MODEL_TEMPLATES.map((tpl, i) => `
+        <button
+          type="button"
+          data-tpl-idx="${i}"
+          title="${escapeHTML(tpl.label)}"
+          class="sell-tpl-btn aspect-square rounded-md overflow-hidden border-2 ${i === 0 ? 'border-acid' : 'border-subnavy'} hover:border-crimson transition-colors bg-graphite"
+        >
+          <img
+            src="${escapeHTML(tpl.src)}"
+            alt="${escapeHTML(tpl.label)}"
+            onerror="this.onerror=null; this.src='${escapeHTML(tpl.fallback)}';"
+            class="w-full h-full object-cover"
+          />
+        </button>
+      `).join('');
+
+      picker.querySelectorAll('.sell-tpl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tpl = MODEL_TEMPLATES[Number(btn.dataset.tplIdx)];
+          state.sellImageSrc = tpl.src;
+          state.sellImageFallback = tpl.fallback;
+          document.getElementById('sell-upload-label').textContent = `Modelo selecionado: ${tpl.label}`;
+          picker.querySelectorAll('.sell-tpl-btn').forEach(b => {
+            b.classList.toggle('border-acid', b === btn);
+            b.classList.toggle('border-subnavy', b !== btn);
+          });
+          updateSellPreview();
+        });
+      });
+    }
+
+    function renderSellViewMeta() {
+      const statusEl = document.getElementById('sell-auth-status');
+      if (state.currentUser) {
+        statusEl.innerHTML = `Anunciando como <span class="text-acid font-bold">${escapeHTML(state.currentUser.handle)}</span>`;
+        document.getElementById('sell-preview-seller').textContent = state.currentUser.handle;
+      }
+      updateSellPreview();
+    }
+
+    function updateSellPreview() {
+      const title = document.getElementById('sell-title').value.trim() || 'Título da sua peça';
+      const price = parseFloat(document.getElementById('sell-price').value) || 0;
+      const size = document.getElementById('sell-size').value || 'G';
+      const style = document.getElementById('sell-style').value || 'Underground';
+      const condition = document.getElementById('sell-condition').value || 'Novo';
+
+      const imgEl = document.getElementById('sell-preview-img');
+      imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = state.sellImageFallback; };
+      imgEl.src = state.sellImageSrc;
+
+      document.getElementById('sell-preview-title').textContent = title;
+      document.getElementById('sell-preview-price').textContent = formatBRL(price);
+      document.getElementById('sell-preview-size').textContent = `TAM ${size}`;
+      document.getElementById('sell-preview-condition').textContent = condition;
+
+      const styleEl = document.getElementById('sell-preview-style');
+      styleEl.textContent = style;
+      styleEl.className = `px-2.5 py-1 rounded-md font-mono text-[11px] font-bold uppercase ${getStyleBadgeClass(style)}`;
+    }
+
+    async function handlePublishPost(e) {
+      e.preventDefault();
+      if (!state.currentUser) {
+        openAuthModal('Entre na sua conta para publicar sua peça.', () => navigateTo('sell'));
+        return;
+      }
+
+      const title = document.getElementById('sell-title').value.trim();
+      const price = parseFloat(document.getElementById('sell-price').value);
+      const size = document.getElementById('sell-size').value;
+      const style = document.getElementById('sell-style').value;
+      const category = document.getElementById('sell-category').value;
+      const condition = document.getElementById('sell-condition').value;
+      const description = document.getElementById('sell-description').value.trim();
+
+      if (!title || isNaN(price) || price <= 0 || !description) {
+        showToast('Preencha todos os campos obrigatórios corretamente.', 'error');
+        return;
+      }
+
+      const newPost = {
+        id: 'local-' + Date.now(),
+        title,
+        price,
+        size,
+        sizes: [size],
+        category,
+        style,
+        condition,
+        seller: state.currentUser.handle,
+        sellerName: state.currentUser.name,
+        image: state.sellImageSrc,
+        fallback: state.sellImageFallback,
+        description,
+        likes: 0,
+        createdAt: Date.now(),
+        isInitial: false
+      };
+
+      // Tenta salvar na nuvem; se disponível, onSnapshot sincroniza automaticamente
+      const remoteId = await persistNewPost(newPost);
+      if (remoteId) {
+        newPost.id = remoteId;
+        newPost.isRemote = true;
+      }
+
+      // Garante inserção imediata no topo da memória local
+      if (!state.products.some(p => p.id === newPost.id)) {
+        state.products.unshift(newPost);
+      }
+      state.homeOrderIds = [newPost.id, ...state.homeOrderIds.filter(id => id !== newPost.id)];
+
+      // Limpa formulário
+      document.getElementById('sell-form').reset();
+      state.sellImageSrc = MODEL_TEMPLATES[0].src;
+      state.sellImageFallback = MODEL_TEMPLATES[0].fallback;
+      document.getElementById('sell-upload-label').textContent = 'Enviar foto do dispositivo (JPG, PNG, WEBP)';
+      updateSellPreview();
+
+      showToast('Peça publicada! Já está no topo dos Posts Rápidos.', 'success');
+      navigateTo('feed', { scrollTop: true });
+    }
+
+    /* =====================================================================
+       11. CARRINHO E COMPRA MÚLTIPLA
+       ===================================================================== */
+    function addToCart(productId, size, selectOnlyThis = false) {
+      const prod = getProductById(productId);
+      if (!prod) return;
+
+      const cartKey = `${productId}__${size}`;
+      const existing = state.cart.find(item => item.cartKey === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+        existing.selected = true;
+      } else {
+        state.cart.push({
+          cartKey,
+          productId,
+          size,
+          qty: 1,
+          selected: true
+        });
+      }
+
+      persistUserState();
+      updateHeaderAndDrawer();
+      renderCartDrawer();
+
+      if (!selectOnlyThis) {
+        showToast(`"${prod.title}" (Tam ${size}) adicionado ao carrinho!`, 'success');
+      }
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      const wrapper = document.getElementById('cart-drawer-wrapper');
+      wrapper.classList.remove('hidden');
+      wrapper.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCartDrawer() {
+      const wrapper = document.getElementById('cart-drawer-wrapper');
+      wrapper.classList.add('hidden');
+      wrapper.setAttribute('aria-hidden', 'true');
+    }
+
+    function calculateSelectedTotals() {
+      let selectedQty = 0;
+      let subtotal = 0;
+      const selectedItems = [];
+
+      state.cart.forEach(item => {
+        const prod = getProductById(item.productId);
+        if (!prod) return;
+        if (item.selected) {
+          selectedQty += item.qty;
+          subtotal += prod.price * item.qty;
+          selectedItems.push({ ...item, product: prod });
+        }
+      });
+
+      const shipping = selectedQty === 0 ? 0 : (subtotal >= 350 ? 0 : 24.90);
+      const total = subtotal + shipping;
+      return { selectedQty, subtotal, shipping, total, selectedItems };
+    }
+
+    function renderCartDrawer() {
+      const listEl = document.getElementById('cart-items-list');
+      const selectAllCheckbox = document.getElementById('cart-select-all');
+      const selectBar = document.getElementById('cart-select-all-bar');
+      const checkoutBtn = document.getElementById('btn-checkout-selected');
+
+      // Remove itens órfãos caso algum post tenha sido deletado
+      state.cart = state.cart.filter(item => getProductById(item.productId));
+
+      if (state.cart.length === 0) {
+        selectBar.classList.add('hidden');
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-xl bg-obsidian border border-subnavy flex items-center justify-center text-steel mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <p class="font-display font-bold text-lg uppercase text-ice">Seu carrinho está vazio</p>
+            <p class="font-mono text-xs text-steel mt-1.5">Adicione roupas dos Recomendados ou Posts Rápidos para comprar várias juntas.</p>
+            <button id="btn-empty-cart-explore" class="mt-5 px-4 py-2.5 rounded-md bg-crimson text-white font-mono text-xs font-bold uppercase">
+              Explorar Peças
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-empty-cart-explore')?.addEventListener('click', () => {
+          closeCartDrawer();
+          navigateTo('home');
+        });
+      } else {
+        selectBar.classList.remove('hidden');
+        selectAllCheckbox.checked = state.cart.every(i => i.selected);
+
+        listEl.innerHTML = state.cart.map(item => {
+          const p = getProductById(item.productId);
+          return `
+            <div class="p-3 rounded-lg bg-obsidian border ${item.selected ? 'border-crimson/70' : 'border-subnavy'} flex gap-3 items-start transition-colors">
+              <div class="pt-1">
+                <input
+                  type="checkbox"
+                  data-cart-check="${escapeHTML(item.cartKey)}"
+                  ${item.selected ? 'checked' : ''}
+                  aria-label="Selecionar ${escapeHTML(p.title)}"
+                  class="custom-checkbox rounded"
+                />
+              </div>
+              <img
+                src="${escapeHTML(p.image)}"
+                alt="${escapeHTML(p.title)}"
+                onerror="this.onerror=null; this.src='${escapeHTML(p.fallback)}';"
+                class="w-16 h-16 rounded-md object-cover bg-graphite border border-subnavy shrink-0 cursor-pointer"
+                data-cart-open-prod="${escapeHTML(p.id)}"
+              />
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-bold text-ice truncate">${escapeHTML(p.title)}</p>
+                <p class="font-mono text-[11px] text-steel mt-0.5">TAM ${escapeHTML(item.size)} &bull; ${escapeHTML(p.seller)}</p>
+                <div class="mt-2 flex items-center justify-between gap-2">
+                  <span class="font-mono text-sm font-bold text-crimson">${formatBRL(p.price * item.qty)}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      data-cart-dec="${escapeHTML(item.cartKey)}"
+                      class="w-7 h-7 rounded bg-graphite border border-subnavy hover:border-ice font-mono text-xs font-bold"
+                    >-</button>
+                    <span class="font-mono text-xs w-5 text-center">${item.qty}</span>
+                    <button
+                      type="button"
+                      data-cart-inc="${escapeHTML(item.cartKey)}"
+                      class="w-7 h-7 rounded bg-graphite border border-subnavy hover:border-ice font-mono text-xs font-bold"
+                    >+</button>
+                    <button
+                      type="button"
+                      data-cart-del="${escapeHTML(item.cartKey)}"
+                      aria-label="Remover item"
+                      class="ml-1 p-1.5 rounded text-steel hover:text-crimson transition-colors"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Listeners dos itens do carrinho
+        listEl.querySelectorAll('[data-cart-check]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const target = state.cart.find(i => i.cartKey === cb.dataset.cartCheck);
+            if (target) {
+              target.selected = cb.checked;
+              persistUserState();
+              renderCartDrawer();
+            }
+          });
+        });
+
+        listEl.querySelectorAll('[data-cart-inc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = state.cart.find(i => i.cartKey === btn.dataset.cartInc);
+            if (target) {
+              target.qty += 1;
+              persistUserState();
+              updateHeaderAndDrawer();
+              renderCartDrawer();
+            }
+          });
+        });
+
+        listEl.querySelectorAll('[data-cart-dec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = state.cart.findIndex(i => i.cartKey === btn.dataset.cartDec);
+            if (idx !== -1) {
+              if (state.cart[idx].qty > 1) {
+                state.cart[idx].qty -= 1;
+              } else {
+                state.cart.splice(idx, 1);
+              }
+              persistUserState();
+              updateHeaderAndDrawer();
+              renderCartDrawer();
+            }
+          });
+        });
+
+        listEl.querySelectorAll('[data-cart-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.cart = state.cart.filter(i => i.cartKey !== btn.dataset.cartDel);
+            persistUserState();
+            updateHeaderAndDrawer();
+            renderCartDrawer();
+            showToast('Item removido do carrinho.', 'info');
+          });
+        });
+
+        listEl.querySelectorAll('[data-cart-open-prod]').forEach(img => {
+          img.addEventListener('click', () => {
+            closeCartDrawer();
+            openProductPage(img.dataset.cartOpenProd);
+          });
+        });
+      }
+
+      const totals = calculateSelectedTotals();
+      document.getElementById('cart-selected-qty').textContent = totals.selectedQty;
+      document.getElementById('cart-subtotal').textContent = formatBRL(totals.subtotal);
+      document.getElementById('cart-shipping').textContent =
+        totals.selectedQty === 0 ? 'R$ 0,00' : (totals.shipping === 0 ? 'GRÁTIS' : formatBRL(totals.shipping));
+      document.getElementById('cart-total').textContent = formatBRL(totals.total);
+
+      checkoutBtn.disabled = totals.selectedQty === 0;
+      checkoutBtn.textContent = totals.selectedQty > 0
+        ? `Comprar ${totals.selectedQty} ${totals.selectedQty === 1 ? 'Peça Selecionada' : 'Peças Selecionadas'}`
+        : 'Selecione itens para comprar';
+    }
+
+    function openCheckoutModal() {
+      const totals = calculateSelectedTotals();
+      if (totals.selectedQty === 0) {
+        showToast('Marque pelo menos uma roupa no carrinho para comprar.', 'error');
+        return;
+      }
+
+      if (!state.currentUser) {
+        closeCartDrawer();
+        openAuthModal('Crie uma conta ou faça login para concluir a compra das roupas selecionadas.', () => {
+          openCheckoutModal();
+        });
+        return;
+      }
+
+      closeCartDrawer();
+      const wrapper = document.getElementById('checkout-modal-wrapper');
+      const titleEl = document.getElementById('checkout-modal-title');
+      const bodyEl = document.getElementById('checkout-modal-body');
+
+      titleEl.textContent = 'Finalizar Compra Múltipla';
+      bodyEl.innerHTML = `
+        <form id="checkout-confirm-form" class="space-y-5">
+          <!-- Itens Selecionados -->
+          <div>
+            <p class="font-mono text-xs uppercase text-steel mb-2.5">Peças Selecionadas (${totals.selectedQty})</p>
+            <div class="space-y-2 max-h-52 overflow-y-auto pr-1">
+              ${totals.selectedItems.map(item => `
+                <div class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-obsidian border border-subnavy">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <img
+                      src="${escapeHTML(item.product.image)}"
+                      onerror="this.onerror=null; this.src='${escapeHTML(item.product.fallback)}';"
+                      class="w-12 h-12 rounded-md object-cover border border-subnavy shrink-0"
+                    />
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-ice truncate">${escapeHTML(item.product.title)}</p>
+                      <p class="font-mono text-[11px] text-steel">Tam ${escapeHTML(item.size)} &bull; Qtd ${item.qty}</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-xs font-bold text-ice shrink-0">${formatBRL(item.product.price * item.qty)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Endereço de Entrega -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label for="chk-address" class="block font-mono text-xs uppercase text-steel mb-1">Endereço de Entrega *</label>
+              <input
+                id="chk-address"
+                type="text"
+                required
+                value="Rua Augusta, 1420 - Apto 42, São Paulo - SP"
+                class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-sm text-ice"
+              />
+            </div>
+            <div>
+              <label for="chk-cep" class="block font-mono text-xs uppercase text-steel mb-1">CEP *</label>
+              <input
+                id="chk-cep"
+                type="text"
+                required
+                value="01304-001"
+                class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-sm font-mono text-ice"
+              />
+            </div>
+            <div>
+              <label for="chk-payment" class="block font-mono text-xs uppercase text-steel mb-1">Forma de Pagamento *</label>
+              <select
+                id="chk-payment"
+                class="w-full px-3.5 py-2.5 rounded-md bg-obsidian border border-subnavy focus:border-crimson focus:outline-none text-sm font-mono text-ice"
+              >
+                <option value="PIX">PIX (5% de desconto na hora)</option>
+                <option value="Cartão de Crédito">Cartão de Crédito (até 6x sem juros)</option>
+                <option value="Boleto">Boleto Bancário</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Resumo Financeiro -->
+          <div id="checkout-summary-box" class="p-4 rounded-lg bg-obsidian border border-subnavy font-mono text-xs space-y-1.5">
+            <!-- Atualizado conforme método de pagamento -->
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 rounded-md bg-acid hover:brightness-95 text-obsidian font-mono text-sm font-extrabold uppercase tracking-wider transition-all"
+          >
+            Confirmar Pedido Agora
+          </button>
+        </form>
+      `;
+
+      const paymentSelect = document.getElementById('chk-payment');
+      const summaryBox = document.getElementById('checkout-summary-box');
+
+      function updateCheckoutSummary() {
+        const isPix = paymentSelect.value === 'PIX';
+        const discount = isPix ? totals.subtotal * 0.05 : 0;
+        const finalTotal = totals.subtotal - discount + totals.shipping;
+        summaryBox.innerHTML = `
+          <div class="flex justify-between text-steel"><span>Subtotal (${totals.selectedQty} itens):</span><span class="text-ice">${formatBRL(totals.subtotal)}</span></div>
+          <div class="flex justify-between text-steel"><span>Frete:</span><span class="text-acid">${totals.shipping === 0 ? 'GRÁTIS' : formatBRL(totals.shipping)}</span></div>
+          ${isPix ? `<div class="flex justify-between text-acid"><span>Desconto PIX (5%):</span><span>- ${formatBRL(discount)}</span></div>` : ''}
+          <div class="flex justify-between text-base font-bold pt-2 border-t border-subnavy text-ice">
+            <span>TOTAL A PAGAR:</span>
+            <span class="text-crimson">${formatBRL(finalTotal)}</span>
+          </div>
+        `;
+        return { discount, finalTotal };
+      }
+
+      updateCheckoutSummary();
+      paymentSelect.addEventListener('change', updateCheckoutSummary);
+
+      document.getElementById('checkout-confirm-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const { discount, finalTotal } = updateCheckoutSummary();
+        const orderId = 'SUB-' + Math.floor(100000 + Math.random() * 900000);
+        const orderRecord = {
+          id: orderId,
+          date: Date.now(),
+          buyerHandle: state.currentUser.handle,
+          address: document.getElementById('chk-address').value.trim(),
+          cep: document.getElementById('chk-cep').value.trim(),
+          payment: paymentSelect.value,
+          items: totals.selectedItems.map(i => ({
+            productId: i.productId,
+            title: i.product.title,
+            size: i.size,
+            qty: i.qty,
+            price: i.product.price,
+            image: i.product.image,
+            fallback: i.product.fallback
+          })),
+          subtotal: totals.subtotal,
+          shipping: totals.shipping,
+          discount,
+          total: finalTotal
+        };
+
+        state.orders.unshift(orderRecord);
+        // Remove apenas os itens comprados (marcados), mantendo os desmarcados no carrinho
+        state.cart = state.cart.filter(item => !item.selected);
+        persistUserState();
+        updateHeaderAndDrawer();
+        renderCartDrawer();
+
+        titleEl.textContent = 'Pedido Confirmado!';
+        bodyEl.innerHTML = `
+          <div class="text-center py-4 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-full bg-acid/15 border-2 border-acid text-acid flex items-center justify-center">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-mono text-xs text-acid uppercase">Compra realizada com sucesso</p>
+              <h3 class="font-display font-extrabold text-2xl text-ice mt-1">PEDIDO #${orderId}</h3>
+              <p class="text-sm text-steel mt-2">
+                Todas as <strong>${totals.selectedQty}</strong> roupas selecionadas foram confirmadas para envio em <strong>${escapeHTML(orderRecord.address)}</strong>.
+              </p>
+            </div>
+            <div class="p-4 rounded-lg bg-obsidian border border-subnavy font-mono text-xs text-left space-y-1.5">
+              <div class="flex justify-between"><span class="text-steel">Comprador:</span><span class="text-ice">${escapeHTML(state.currentUser.handle)}</span></div>
+              <div class="flex justify-between"><span class="text-steel">Pagamento:</span><span class="text-ice">${escapeHTML(orderRecord.payment)}</span></div>
+              <div class="flex justify-between"><span class="text-steel">Total Pago:</span><span class="text-acid font-bold">${formatBRL(orderRecord.total)}</span></div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button id="btn-order-view-account" class="px-5 py-2.5 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs font-bold uppercase">
+                Ver Meus Pedidos
+              </button>
+              <button id="btn-order-continue" class="px-5 py-2.5 rounded-md bg-obsidian border border-subnavy hover:border-ice text-ice font-mono text-xs font-bold uppercase">
+                Continuar Comprando
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-order-view-account')?.addEventListener('click', () => {
+          closeCheckoutModal();
+          navigateTo('account');
+        });
+        document.getElementById('btn-order-continue')?.addEventListener('click', () => {
+          closeCheckoutModal();
+          navigateTo('home');
+        });
+
+        showToast(`Pedido #${orderId} confirmado!`, 'success');
+      });
+
+      wrapper.classList.remove('hidden');
+      wrapper.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCheckoutModal() {
+      const wrapper = document.getElementById('checkout-modal-wrapper');
+      wrapper.classList.add('hidden');
+      wrapper.setAttribute('aria-hidden', 'true');
+    }
+
+    /* =====================================================================
+       12. AUTENTICAÇÃO (CRIAR CONTA, LOGIN, LOGOUT) E MINHA CONTA
+       ===================================================================== */
+    function openAuthModal(contextMessage = 'Entre ou crie sua conta para comprar e anunciar.', pendingCallback = null) {
+      state.pendingAction = pendingCallback;
+      document.getElementById('auth-context-msg').textContent = contextMessage;
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('reg-error').classList.add('hidden');
+
+      const wrapper = document.getElementById('auth-modal-wrapper');
+      wrapper.classList.remove('hidden');
+      wrapper.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeAuthModal() {
+      const wrapper = document.getElementById('auth-modal-wrapper');
+      wrapper.classList.add('hidden');
+      wrapper.setAttribute('aria-hidden', 'true');
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+
+      const tabLogin = document.getElementById('tab-login');
+      const tabReg = document.getElementById('tab-register');
+
+      tabLogin.className = isLogin
+        ? 'py-3 bg-obsidian text-crimson border-b-2 border-crimson'
+        : 'py-3 bg-graphite text-steel hover:text-ice';
+      tabReg.className = !isLogin
+        ? 'py-3 bg-obsidian text-acid border-b-2 border-acid'
+        : 'py-3 bg-graphite text-steel hover:text-ice';
+    }
+
+    function completeAuth(account) {
+      state.currentUser = {
+        id: account.id,
+        name: account.name,
+        handle: account.handle,
+        email: account.email
+      };
+      persistUserState();
+      closeAuthModal();
+      updateAllUI();
+      showToast(`Bem-vindo(a), ${account.handle}!`, 'success');
+
+      if (typeof state.pendingAction === 'function') {
+        const fn = state.pendingAction;
+        state.pendingAction = null;
+        fn();
+      }
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      persistUserState();
+      closeMenuDrawer();
+      updateAllUI();
+      showToast('Você saiu da sua conta.', 'info');
+      if (state.view === 'sell' || state.view === 'account') {
+        navigateTo('home');
+      }
+    }
+
+    function renderAccountView() {
+      const container = document.getElementById('account-content');
+
+      if (!state.currentUser) {
+        container.innerHTML = `
+          <div class="max-w-lg mx-auto my-12 p-8 rounded-xl bg-graphite border-2 border-subnavy text-center space-y-4">
+            <h2 class="font-display font-extrabold text-2xl uppercase text-ice">Acesse Sua Conta</h2>
+            <p class="text-sm text-steel">Crie uma conta gratuita para comprar roupas, anunciar seu acervo e acompanhar seus pedidos.</p>
+            <button id="btn-account-open-auth" class="px-6 py-3 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs font-bold uppercase shadow-[3px_3px_0px_#EDF2F4]">
+              Entrar ou Criar Conta
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-account-open-auth')?.addEventListener('click', () => openAuthModal());
+        return;
+      }
+
+      const myPosts = state.products.filter(p => p.seller === state.currentUser.handle);
+      const myLiked = state.products.filter(p => state.likedIds.includes(p.id));
+      const myOrders = state.orders.filter(o => o.buyerHandle === state.currentUser.handle);
+
+      container.innerHTML = `
+        <!-- Cabeçalho do Perfil -->
+        <div class="rounded-xl bg-graphite border-2 border-subnavy p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-xl bg-acid text-obsidian font-mono font-extrabold text-xl flex items-center justify-center">
+              ${escapeHTML(state.currentUser.name.slice(0, 2).toUpperCase())}
+            </div>
+            <div>
+              <h2 class="font-display font-extrabold text-2xl text-ice uppercase">${escapeHTML(state.currentUser.name)}</h2>
+              <p class="font-mono text-sm text-acid">${escapeHTML(state.currentUser.handle)}</p>
+              <p class="font-mono text-xs text-steel mt-0.5">${escapeHTML(state.currentUser.email)}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button id="acc-btn-sell" class="px-4 py-2.5 rounded-md bg-crimson hover:bg-crimsonDark text-white font-mono text-xs font-bold uppercase">
+              + Novo Post de Venda
+            </button>
+            <button id="acc-btn-logout" class="px-4 py-2.5 rounded-md bg-obsidian border border-subnavy hover:border-crimson text-steel hover:text-crimson font-mono text-xs font-bold uppercase">
+              Sair da Conta
+            </button>
+          </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="grid grid-cols-3 gap-4 mb-8 font-mono">
+          <div class="p-4 rounded-xl bg-graphite border border-subnavy text-center">
+            <p class="text-2xl font-bold text-acid">${myPosts.length}</p>
+            <p class="text-xs text-steel uppercase mt-1">Meus Anúncios</p>
+          </div>
+          <div class="p-4 rounded-xl bg-graphite border border-subnavy text-center">
+            <p class="text-2xl font-bold text-crimson">${myOrders.length}</p>
+            <p class="text-xs text-steel uppercase mt-1">Pedidos Feitos</p>
+          </div>
+          <div class="p-4 rounded-xl bg-graphite border border-subnavy text-center">
+            <p class="text-2xl font-bold text-ice">${myLiked.length}</p>
+            <p class="text-xs text-steel uppercase mt-1">Peças Curtidas</p>
+          </div>
+        </div>
+
+        <!-- Meus Anúncios -->
+        <div class="mb-10">
+          <h3 class="font-display font-extrabold text-xl uppercase mb-4">Meus Posts de Venda</h3>
+          ${myPosts.length === 0
+            ? `<p class="p-6 rounded-xl bg-graphite border border-dashed border-subnavy font-mono text-xs text-steel">Você ainda não publicou nenhuma roupa para venda.</p>`
+            : `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                ${myPosts.map(p => `
+                  <div class="p-3 rounded-xl bg-graphite border border-subnavy flex gap-3 items-center">
+                    <img src="${escapeHTML(p.image)}" onerror="this.onerror=null; this.src='${escapeHTML(p.fallback)}';" class="w-16 h-16 rounded-md object-cover bg-obsidian shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <p class="font-bold text-sm text-ice truncate">${escapeHTML(p.title)}</p>
+                      <p class="font-mono text-xs text-crimson font-bold">${formatBRL(p.price)}</p>
+                      <div class="mt-2 flex gap-2">
+                        <button data-acc-open="${escapeHTML(p.id)}" class="font-mono text-[11px] text-acid hover:underline">Abrir</button>
+                        <button data-acc-del="${escapeHTML(p.id)}" class="font-mono text-[11px] text-steel hover:text-crimson">Remover</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>`
+          }
+        </div>
+
+        <!-- Histórico de Pedidos -->
+        <div>
+          <h3 class="font-display font-extrabold text-xl uppercase mb-4">Meus Pedidos</h3>
+          ${myOrders.length === 0
+            ? `<p class="p-6 rounded-xl bg-graphite border border-dashed border-subnavy font-mono text-xs text-steel">Nenhum pedido finalizado ainda.</p>`
+            : `<div class="space-y-4">
+                ${myOrders.map(o => `
+                  <div class="p-5 rounded-xl bg-graphite border border-subnavy space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-subnavy font-mono text-xs">
+                      <span class="text-acid font-bold">PEDIDO #${escapeHTML(o.id)}</span>
+                      <span class="text-steel">${new Date(o.date).toLocaleString('pt-BR')}</span>
+                      <span class="text-ice font-bold">${formatBRL(o.total)} (${escapeHTML(o.payment)})</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${o.items.map(item => `
+                        <div class="flex items-center gap-3 p-2 rounded-md bg-obsidian border border-subnavy/60">
+                          <img src="${escapeHTML(item.image)}" onerror="this.onerror=null; this.src='${escapeHTML(item.fallback)}';" class="w-10 h-10 rounded object-cover" />
+                          <div class="min-w-0">
+                            <p class="text-xs font-bold text-ice truncate">${escapeHTML(item.title)}</p>
+                            <p class="font-mono text-[11px] text-steel">Tam ${escapeHTML(item.size)} &bull; Qtd ${item.qty}</p>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>`
+          }
+        </div>
+      `;
+
+      document.getElementById('acc-btn-sell')?.addEventListener('click', () => navigateTo('sell'));
+      document.getElementById('acc-btn-logout')?.addEventListener('click', handleLogout);
+
+      container.querySelectorAll('[data-acc-open]').forEach(btn => {
+        btn.addEventListener('click', () => openProductPage(btn.dataset.accOpen));
+      });
+      container.querySelectorAll('[data-acc-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.accDel;
+          const target = getProductById(id);
+          if (target?.isRemote) {
+            await deleteRemotePost(id);
+          }
+          state.products = state.products.filter(p => p.id !== id);
+          state.homeOrderIds = state.homeOrderIds.filter(pid => pid !== id);
+          state.cart = state.cart.filter(c => c.productId !== id);
+          persistUserState();
+          updateAllUI();
+          showToast('Anúncio removido.', 'info');
+        });
+      });
+    }
+
+    /* =====================================================================
+       13. CURTIDAS, DRAWERS E MODAIS LEGAIS
+       ===================================================================== */
+    function toggleLike(productId) {
+      const prod = getProductById(productId);
+      if (!prod) return;
+      const idx = state.likedIds.indexOf(productId);
+      if (idx === -1) {
+        state.likedIds.push(productId);
+        prod.likes = (prod.likes || 0) + 1;
+      } else {
+        state.likedIds.splice(idx, 1);
+        prod.likes = Math.max(0, (prod.likes || 1) - 1);
+      }
+      persistUserState();
+      if (state.view === 'home') renderHomeGrid();
+      if (state.view === 'product') renderProductDetail();
+      if (state.view === 'feed') renderQuickFeed();
+      if (state.view === 'account') renderAccountView();
+    }
+
+    function openMenuDrawer() {
+      const wrapper = document.getElementById('menu-drawer-wrapper');
+      wrapper.classList.remove('hidden');
+      wrapper.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeMenuDrawer() {
+      const wrapper = document.getElementById('menu-drawer-wrapper');
+      wrapper.classList.add('hidden');
+      wrapper.setAttribute('aria-hidden', 'true');
+    }
+
+    function openLegalModal(docKey) {
+      const docData = LEGAL_DOCS[docKey];
+      if (!docData) return;
+      document.getElementById('legal-modal-title').textContent = docData.title;
+      document.getElementById('legal-modal-content').innerHTML = docData.body;
+      const wrapper = document.getElementById('legal-modal-wrapper');
+      wrapper.classList.remove('hidden');
+      wrapper.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLegalModal() {
+      const wrapper = document.getElementById('legal-modal-wrapper');
+      wrapper.classList.add('hidden');
+      wrapper.setAttribute('aria-hidden', 'true');
+    }
+
+    function updateAllUI() {
+      updateHeaderAndDrawer();
+      if (state.view === 'home') renderHomeGrid();
+      if (state.view === 'product') renderProductDetail();
+      if (state.view === 'feed') renderQuickFeed();
+      if (state.view === 'sell') renderSellViewMeta();
+      if (state.view === 'account') renderAccountView();
+      renderCartDrawer();
+    }
+
+    /* =====================================================================
+       14. INICIALIZAÇÃO E EVENT LISTENERS GLOBAIS
+       ===================================================================== */
+    function bindEvents() {
+      // Cabeçalho e Logotipo -> Página Inicial
+      document.getElementById('logo-home-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        state.filterStyle = 'Todos';
+        navigateTo('home');
+      });
+
+      document.getElementById('btn-open-menu').addEventListener('click', openMenuDrawer);
+      document.getElementById('btn-close-menu').addEventListener('click', closeMenuDrawer);
+      document.getElementById('menu-backdrop').addEventListener('click', closeMenuDrawer);
+
+      document.getElementById('btn-header-account').addEventListener('click', () => {
+        if (state.currentUser) {
+          navigateTo('account');
+        } else {
+          openAuthModal();
+        }
+      });
+
+      // Navegação pelos botões [data-nav] e [data-drawer-nav]
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+      });
+      document.querySelectorAll('[data-drawer-nav]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.drawerNav));
+      });
+      document.querySelectorAll('[data-quick-style]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo('home', { filterStyle: btn.dataset.quickStyle }));
+      });
+
+      // Carrinho
+      document.getElementById('btn-open-cart').addEventListener('click', openCartDrawer);
+      document.getElementById('drawer-open-cart').addEventListener('click', () => {
+        closeMenuDrawer();
+        openCartDrawer();
+      });
+      document.getElementById('btn-close-cart').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+      document.getElementById('cart-select-all').addEventListener('change', (e) => {
+        state.cart.forEach(item => { item.selected = e.target.checked; });
+        persistUserState();
+        renderCartDrawer();
+      });
+
+      document.getElementById('btn-clear-selected').addEventListener('click', () => {
+        const before = state.cart.length;
+        state.cart = state.cart.filter(i => !i.selected);
+        if (state.cart.length < before) {
+          persistUserState();
+          updateHeaderAndDrawer();
+          renderCartDrawer();
+          showToast('Itens selecionados removidos.', 'info');
+        }
+      });
+
+      document.getElementById('btn-checkout-selected').addEventListener('click', openCheckoutModal);
+
+      // Home: Embaralhar, Busca e Filtros
+      document.getElementById('btn-shuffle-home').addEventListener('click', () => shuffleHomeRecommendations(true));
+      document.getElementById('home-search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderHomeGrid();
+      });
+      document.querySelectorAll('.filter-style-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterStyle = btn.dataset.filterStyle;
+          renderHomeGrid();
+        });
+      });
+
+      // Voltar da Página de Produto
+      document.getElementById('btn-product-back').addEventListener('click', () => {
+        navigateTo(state.previousView === 'feed' ? 'feed' : 'home');
+      });
+
+      // Controles de Scroll no Feed de Posts Rápidos
+      const feedContainer = document.getElementById('quick-feed-list');
+      document.getElementById('btn-feed-next').addEventListener('click', () => {
+        feedContainer.scrollBy({ top: feedContainer.clientHeight, behavior: 'smooth' });
+      });
+      document.getElementById('btn-feed-prev').addEventListener('click', () => {
+        feedContainer.scrollBy({ top: -feedContainer.clientHeight, behavior: 'smooth' });
+      });
+
+      // Formulário de Venda + Pré-visualização ao vivo + Upload de Imagem
+      ['sell-title', 'sell-price', 'sell-size', 'sell-style', 'sell-condition'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateSellPreview);
+        document.getElementById(id).addEventListener('change', updateSellPreview);
+      });
+
+      document.getElementById('sell-image-file').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressUploadedImage(file);
+          state.sellImageSrc = dataUrl;
+          state.sellImageFallback = MODEL_TEMPLATES[0].fallback;
+          document.getElementById('sell-upload-label').textContent = `Foto carregada: ${file.name}`;
+          document.querySelectorAll('.sell-tpl-btn').forEach(b => {
+            b.classList.remove('border-acid');
+            b.classList.add('border-subnavy');
+          });
+          updateSellPreview();
+          showToast('Foto carregada na pré-visualização!', 'success');
+        } catch (err) {
+          showToast('Erro ao carregar imagem. Tente JPG ou PNG.', 'error');
+        }
+      });
+
+      document.getElementById('sell-form').addEventListener('submit', handlePublishPost);
+
+      // Modal de Autenticação
+      document.getElementById('btn-close-auth').addEventListener('click', closeAuthModal);
+      document.getElementById('auth-backdrop').addEventListener('click', closeAuthModal);
+      document.getElementById('tab-login').addEventListener('click', () => switchAuthTab('login'));
+      document.getElementById('tab-register').addEventListener('click', () => switchAuthTab('register'));
+
+      document.getElementById('btn-demo-login').addEventListener('click', () => {
+        completeAuth(state.accounts[0]);
+      });
+
+      document.getElementById('form-login').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const identifier = document.getElementById('login-email').value.trim().toLowerCase();
+        const pass = document.getElementById('login-password').value;
+        const errEl = document.getElementById('login-error');
+
+        const found = state.accounts.find(a =>
+          (a.email.toLowerCase() === identifier || a.handle.toLowerCase() === identifier || a.handle.toLowerCase() === '@' + identifier) &&
+          a.password === pass
+        );
+
+        if (!found) {
+          errEl.textContent = 'Credenciais inválidas. Verifique e-mail/@usuário e senha ou crie uma nova conta.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        errEl.classList.add('hidden');
+        e.target.reset();
+        completeAuth(found);
+      });
+
+      document.getElementById('form-register').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reg-name').value.trim();
+        let handle = document.getElementById('reg-handle').value.trim().replace(/\s+/g, '');
+        if (!handle.startsWith('@')) handle = '@' + handle;
+        const email = document.getElementById('reg-email').value.trim().toLowerCase();
+        const password = document.getElementById('reg-password').value;
+        const errEl = document.getElementById('reg-error');
+
+        const exists = state.accounts.some(a =>
+          a.email.toLowerCase() === email || a.handle.toLowerCase() === handle.toLowerCase()
+        );
+        if (exists) {
+          errEl.textContent = 'Já existe uma conta com este e-mail ou @usuário.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const newAcc = {
+          id: 'acc-' + Date.now(),
+          name,
+          handle,
+          email,
+          password
+        };
+        state.accounts.push(newAcc);
+        errEl.classList.add('hidden');
+        e.target.reset();
+        completeAuth(newAcc);
+      });
+
+      // Modal Checkout
+      document.getElementById('btn-close-checkout').addEventListener('click', closeCheckoutModal);
+      document.getElementById('checkout-backdrop').addEventListener('click', closeCheckoutModal);
+
+      // Modais Legais no Rodapé
+      document.querySelectorAll('[data-legal]').forEach(btn => {
+        btn.addEventListener('click', () => openLegalModal(btn.dataset.legal));
+      });
+      document.getElementById('btn-close-legal').addEventListener('click', closeLegalModal);
+      document.getElementById('btn-ok-legal').addEventListener('click', closeLegalModal);
+      document.getElementById('legal-backdrop').addEventListener('click', closeLegalModal);
+
+      // Tecla Escape fecha modais/drawers e setas navegam no Feed
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMenuDrawer();
+          closeCartDrawer();
+          closeAuthModal();
+          closeCheckoutModal();
+          closeLegalModal();
+        }
+        if (state.view === 'feed' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+          if (e.key === 'ArrowDown') {
+            feedContainer.scrollBy({ top: feedContainer.clientHeight, behavior: 'smooth' });
+          } else if (e.key === 'ArrowUp') {
+            feedContainer.scrollBy({ top: -feedContainer.clientHeight, behavior: 'smooth' });
+          }
+        }
+      });
+    }
+
+    // Inicialização geral
+    window.addEventListener('DOMContentLoaded', () => {
+      initSellTemplatePicker();
+      bindEvents();
+      shuffleHomeRecommendations(false); // Embaralha recomendações no carregamento inicial
+      navigateTo('home');
+      updateAllUI();
+      initCloudPersistence();
+    });
+  </script>
+</body>
+</html>
